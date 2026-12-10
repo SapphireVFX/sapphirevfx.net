@@ -281,15 +281,25 @@ a {
   min-height: 100vh;
   min-width: 177.77vh;
   transform: translate(-50%, -50%) scale(1.12);
-  filter: brightness(0.55) contrast(1.08);
+  filter: brightness(0.88) contrast(1.12) saturate(1.1);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(circle at 25% 50%, rgba(11, 11, 12, 0.45) 0%, rgba(11, 11, 12, 0.88) 75%),
-              linear-gradient(180deg, rgba(11, 11, 12, 0.5) 0%, rgba(11, 11, 12, 0.2) 50%, #0b0b0c 100%);
+  background: linear-gradient(
+      90deg,
+      rgba(11, 11, 12, 0.78) 0%,
+      rgba(11, 11, 12, 0.42) 48%,
+      rgba(11, 11, 12, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 11, 12, 0.35) 0%,
+      rgba(11, 11, 12, 0.05) 55%,
+      #0b0b0c 100%
+    );
 }
 
 .hero-content {
