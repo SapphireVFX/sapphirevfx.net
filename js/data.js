@@ -2,24 +2,24 @@ const SITE_DATA = {
   links: {
     patreon: "https://www.patreon.com/SapphireVFX",
     youtube: "https://www.youtube.com/@sapphirevfx",
-    cgcircuit: "https://www.cgcircuit.com/", // Встав сюди прямий лінк на свій профіль CGCircuit
+    cgcircuit: "https://www.cgcircuit.com/search?q=Andrii+Zamorskyi&tab=tutorials", // Встав сюди прямий лінк на свій профіль CGCircuit
     heroVideoId: "gzVTsHXVCm8"
   },
 
   // Список туторіалів для каруселі на головній та сторінки Tutorials
   tutorials: [
     {
-      id: "ship-destruction-houdini",
-      title: "Houdini Training: Ship Destruction",
-      software: "Houdini • RBD & FLIP",
-      level: "Intermediate",
-      duration: "6h 40m",
-      price: "$49 / Patreon Tier 2",
-      platform: "Patreon & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Complete large-scale naval destruction workflow: rigid body fracturing, secondary debris, ocean splash interaction, and final compositing.",
+      id: "pyro_in_depth",
+      title: "Houdini Explosions: In-Depth Pyro Simulations Techniques",
+      software: "Houdini • Pyro",
+      level: "From Beginner to Advanced",
+      duration: "19h 29m",
+      price: "$85",
+      platform: "CGCircuit & Direct",
+      buyLink: "https://www.cgcircuit.com/products/houdini-explosions-in-depth-pyro-simulations-techniques?ref=eabf60bc45",
+      poster: "images/pyro-in-depth.webp",
+      videoPreview: "https://youtu.be/zHZP3nSw69U?si=RXU5MsXmBBKAOANf",
+      shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
       modules: [
         "01. Ship Hull CAD Cleanup & Procedural Fracturing",
         "02. Multi-Stage RBD Constraint Networks",
