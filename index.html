@@ -1,1 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SapphireVFX — Epic Houdini & Nuke VFX Tutorials</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+  <!-- Navigation -->
+  <div id="site-header"></div>
+
+  <!-- 1. Hero Section with Background Showreel Video -->
+  <section class="hero">
+    <div class="hero-video-bg">
+      <iframe
+        src="https://www.youtube.com/embed/gzVTsHXVCm8?autoplay=1&mute=1&loop=1&playlist=gzVTsHXVCm8&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+        title="SapphireVFX Showreel"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-kicker">PRODUCTION-LEVEL VFX TRAINING</div>
+      <h1 class="hero-title">EPIC VFX TUTORIALS</h1>
+      <div class="hero-subtitle">MASTER HOUDINI FX, SOLARIS & NUKE COMPOSITING</div>
+      <p class="hero-desc">
+        Learn real-world film and commercial visual effects workflows. Dive into large-scale destruction, Pyro explosions, FLIP simulations, and deep compositing with complete project files.
+      </p>
+      <div class="hero-actions">
+        <a href="tutorials.html" class="btn-primary">EXPLORE TUTORIALS</a>
+        <a href="https://www.patreon.com/c/SapphireVFX" target="_blank" rel="noopener" class="btn-outline">JOIN PATREON</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Teaser / Feature Promo Block (Screenshot 3) -->
+  <section class="section-pad">
+    <div class="container promo-grid">
+      <a href="https://youtu.be/gzVTsHXVCm8" target="_blank" rel="noopener" class="promo-media">
+        <img src="https://img.youtube.com/vi/gzVTsHXVCm8/maxresdefault.jpg" alt="SapphireVFX Breakdown Preview">
+        <div class="play-badge">&#9654;</div>
+      </a>
+
+      <div>
+        <div class="accent-line"></div>
+        <h2 class="section-heading">CREATE FEATURE-FILM FX FROM SCRATCH.</h2>
+        <p class="section-text">
+          No black-box presets or surface-level tricks. Every tutorial breaks down the exact physics, solver architecture, and lookdev decisions used in real production pipelines—from initial SOP setup to final Nuke composite.
+        </p>
+        <a href="tutorials.html" class="btn-outline">BROWSE BREAKDOWNS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Available Tutorials Auto-Carousel (Screenshot 4) -->
+  <section class="tutorials-section">
+    <div class="container">
+      <div class="section-header-center">
+        <h2 class="section-heading">AVAILABLE TUTORIALS</h2>
+      </div>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous">&#10094;</button>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="tutorials-track"></div>
+        </div>
+        <button class="carousel-arrow next" id="carousel-next" aria-label="Next">&#10095;</button>
+      </div>
+
+      <div class="carousel-bottom-cta">
+        <a href="tutorials.html" class="btn-outline">VIEW ALL TUTORIALS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Student Feedback & Stats (Screenshot 5) -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="accent-line"></div>
+      <h2 class="section-heading" style="margin-bottom:36px;">STUDENT FEEDBACK</h2>
+
+      <div class="feedback-grid" id="feedback-grid"></div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. Patreon Membership Section (Screenshot 6) -->
+  <section class="patreon-split">
+    <div class="patreon-content">
+      <div class="accent-line"></div>
+      <h2 class="section-heading">UNLOCK FULL ACCESS ON PATREON</h2>
+      <p class="section-text">
+        Get instant access to an ever-growing library of exclusive Houdini & Nuke tutorials, clean production .HIP project files, custom HDAs, and behind-the-scenes R&D breakdowns—all in one place.
+      </p>
+      <div class="hero-actions">
+        <a href="https://www.patreon.com/c/SapphireVFX" target="_blank" rel="noopener" class="btn-primary">JOIN PATREON COMMUNITY</a>
+        <a href="free-lessons.html" class="btn-outline">WATCH FREE LESSONS</a>
+      </div>
+    </div>
+
+    <!-- Replace this image block with an <iframe> video teaser whenever ready -->
+    <div class="patreon-media">
+      <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80" alt="SapphireVFX Patreon Library">
+      <div class="patreon-media-overlay">
+        <span class="hero-kicker">EXCLUSIVE LIBRARY</span>
+        <h3 style="font-size:44px; font-weight:800; line-height:1; margin-bottom:14px;">SAPPHIREVFX<br>PATREON VAULT</h3>
+        <p style="color:#e4e4e7; max-width:360px; margin-bottom:22px; font-size:15px;">
+          Full scene files, destruction setups, Pyro shaders & monthly deep-dive breakdowns.
+        </p>
+        <a href="https://www.patreon.com/c/SapphireVFX" target="_blank" rel="noopener" class="btn-primary">EXPLORE TIERS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQs Accordion (Screenshot 7) -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="accent-line"></div>
+      <h2 class="section-heading" style="margin-bottom:36px;">FAQS</h2>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
