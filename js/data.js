@@ -18,7 +18,7 @@ const SITE_DATA = {
       platform: "CGCircuit & Direct",
       buyLink: "https://www.cgcircuit.com/products/houdini-explosions-in-depth-pyro-simulations-techniques?ref=eabf60bc45",
       poster: "images/pyro-in-depth.webp",
-      videoPreview: "https://youtu.be/embed/zHZP3nSw69U",
+      videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
       shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
       modules: [
         "01. Ship Hull CAD Cleanup & Procedural Fracturing",
