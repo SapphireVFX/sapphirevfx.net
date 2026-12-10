@@ -1,1 +1,175 @@
+const SITE_DATA = {
+  links: {
+    patreon: "https://www.patreon.com/c/SapphireVFX",
+    youtube: "https://www.youtube.com/@sapphirevfx",
+    cgcircuit: "https://www.cgcircuit.com/", // Встав сюди прямий лінк на свій профіль CGCircuit
+    heroVideoId: "gzVTsHXVCm8"
+  },
 
+  // Список туторіалів для каруселі на головній та сторінки Tutorials
+  tutorials: [
+    {
+      id: "ship-destruction-houdini",
+      title: "Houdini Training: Ship Destruction",
+      software: "Houdini • RBD & FLIP",
+      level: "Intermediate",
+      duration: "6h 40m",
+      price: "$49 / Patreon Tier 2",
+      platform: "Patreon & Direct",
+      buyLink: "https://www.patreon.com/c/SapphireVFX",
+      poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      shortDesc: "Complete large-scale naval destruction workflow: rigid body fracturing, secondary debris, ocean splash interaction, and final compositing.",
+      modules: [
+        "01. Ship Hull CAD Cleanup & Procedural Fracturing",
+        "02. Multi-Stage RBD Constraint Networks",
+        "03. Secondary Debris, Sparks & Fire Trails",
+        "04. FLIP Ocean Splash & Whitewater Integration",
+        "05. Solaris / Karma Lookdev & Nuke Final Comp"
+      ]
+    },
+    {
+      id: "pyro-missile-explosion",
+      title: "Cinematic Ground Impact & Pyro Blast",
+      software: "Houdini 21 • Sparse Pyro",
+      level: "All Levels",
+      duration: "4h 15m",
+      price: "Patreon Exclusive",
+      platform: "Patreon",
+      buyLink: "https://www.patreon.com/c/SapphireVFX",
+      poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      shortDesc: "Master high-detail explosion dynamics, shockwave dust rings, custom temperature shading, and ACES compositing in Nuke.",
+      modules: [
+        "01. Explosion Sourcing & Velocity Advection",
+        "02. Sparse Pyro Solver Micro-Details",
+        "03. Ground Shockwave & Debris Emission",
+        "04. Blackbody Shader & Deep Compositing"
+      ]
+    },
+    {
+      id: "solaris-karma-lookdev",
+      title: "Production Lookdev & Lighting in Solaris",
+      software: "Houdini • Solaris & Karma XPU",
+      level: "Intermediate",
+      duration: "5h 10m",
+      price: "$39 / Patreon",
+      platform: "Patreon & Direct",
+      buyLink: "https://www.patreon.com/c/SapphireVFX",
+      poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      shortDesc: "Transition from legacy Mantra workflows to USD, Solaris, and Karma XPU for fast volume and destruction rendering.",
+      modules: [
+        "01. USD Stage Assembly & Layering",
+        "02. Karma XPU Volume & Pyro Shading",
+        "03. AOVs, Light Path Expressions & Render Stats",
+        "04. Nuke ACEScg Slap-Comp Pipeline"
+      ]
+    },
+    {
+      id: "nuke-fx-compositing",
+      title: "Feature Film FX Compositing in Nuke",
+      software: "Foundry Nuke • ACEScg",
+      level: "Intermediate",
+      duration: "3h 50m",
+      price: "$35 / Patreon",
+      platform: "Patreon & Direct",
+      buyLink: "https://www.patreon.com/c/SapphireVFX",
+      poster: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=600&q=80",
+      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      shortDesc: "Integrate CG explosions, smoke, and debris into live-action plates using optical glow, heat distortion, and deep holdouts.",
+      modules: [
+        "01. Plate Prep, Denoise & Camera Tracking",
+        "02. Multi-Pass Pyro Relighting & Edge Wrap",
+        "03. Procedural Heat Haze & Atmospheric Depth",
+        "04. Lens Imperfections & Final Grain Match"
+      ]
+    },
+    {
+      id: "vex-for-fx-artists",
+      title: "Practical VEX for Everyday FX",
+      software: "Houdini • VEX & VOPs",
+      level: "Beginner - Int",
+      duration: "4h 45m",
+      price: "Patreon Tier 1+",
+      platform: "Patreon",
+      buyLink: "https://www.patreon.com/c/SapphireVFX",
+      poster: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      shortDesc: "Stop memorizing snippets—learn how to write clean, fast VEX code for custom forces, procedural growth, and attribute manipulation.",
+      modules: [
+        "01. Vectors, Matrices & Coordinate Spaces",
+        "02. Point Clouds & Custom Force Fields",
+        "03. Procedural Damage & Fracture Triggers",
+        "04. Optimizing Heavy Solver Setups"
+      ]
+    },
+    {
+      id: "building-collapse-rbd",
+      title: "Urban Building Collapse & Dust Sims",
+      software: "Houdini • RBD & Pyro",
+      level: "Advanced",
+      duration: "7h 20m",
+      price: "$59 / Direct",
+      platform: "CGCircuit & Direct",
+      buyLink: "https://www.patreon.com/c/SapphireVFX",
+      poster: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
+      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      shortDesc: "Full architectural demolition pipeline including concrete rebar bending, glass shattering, and massive dust plumes.",
+      modules: [
+        "01. Structural Hierarchy & Material Fracturing",
+        "02. Soft Constraints & Rebar Deformation",
+        "03. Debris Instancing & Micro-Shatter",
+        "04. Volumetric Dust Simulation & Rendering"
+      ]
+    }
+  ],
+
+  // Відгуки студентів (заміниш на свої реальні з CGCircuit / Udemy / Patreon)
+  feedback: [
+    {
+      quote: "Andrii explains complex Houdini solvers with zero fluff. The ship destruction breakdown helped me build the centerpiece shot of my FX showreel and land my first studio role.",
+      name: "MARLON CUEVA",
+      role: "FX ARTIST • FILM & COMMERCIALS",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+    },
+    {
+      quote: "Clean production-ready HIP files and practical Nuke compositing tips. Joining the Patreon gave me immediate access to setups I actually use on commercial deadlines.",
+      name: "IBRAHIM EL SALEH",
+      role: "SENIOR CG GENERALIST",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+    }
+  ],
+
+  // Статистика під відгуками
+  stats: [
+    { number: "13,900+", label: "YOUTUBE SUBSCRIBERS", sub: "GLOBAL VFX COMMUNITY" },
+    { number: "250+", label: "VIDEO BREAKDOWNS", sub: "HOUDINI & NUKE" },
+    { number: "10+ YRS", label: "PRODUCTION EXPERIENCE", sub: "FILM & COMMERCIAL VFX" },
+    { number: "100%", label: "PROJECT FILES", sub: "CLEAN .HIP & NUKE SCRIPTS" }
+  ],
+
+  // Питання та відповіді (FAQs)
+  faqs: [
+    {
+      question: "How do I get access to the tutorials and project files?",
+      answer: "Most ongoing tutorials, exclusive breakdowns, and downloadable .HIP / Nuke project files are available immediately upon joining our Patreon community. Standalone flagship courses can also be purchased directly with instant access links sent to your email."
+    },
+    {
+      question: "Which software versions are used in the lessons?",
+      answer: "Lessons are recorded in modern versions of SideFX Houdini (20.5 / 21+) and Foundry Nuke using industry-standard ACEScg color pipelines. All setups are built cleanly without reliance on obscure third-party plugins."
+    },
+    {
+      question: "Are the lessons suitable for beginners in Houdini?",
+      answer: "Yes. While we cover advanced feature-film destruction and Pyro simulations, every setup is explained step-by-step from scratch—starting with core SOP workflows before moving into solvers and VEX."
+    },
+    {
+      question: "What hardware specs do you recommend for these simulations?",
+      answer: "A workstation with at least 32 GB to 64 GB of RAM, a multi-core CPU, and a modern GPU (for Karma XPU and viewport performance) is recommended. We also teach optimization and caching techniques so you can simulate efficiently on mid-range machines."
+    },
+    {
+      question: "Can I use the project files and setups in my personal showreel?",
+      answer: "Absolutely. You are encouraged to customize the setups, tweak shaders, and render your own variations to showcase in your personal FX/Compositing portfolio and demo reel."
+    }
+  ]
+};
