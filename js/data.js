@@ -21,9 +21,10 @@ const SITE_DATA = {
       videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
       shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
       fullDesc: `
-        <p>In this nearly 20-hour deep dive into Houdini Pyro FX, you will master the core physics, solver architecture, and production workflows used in feature films and high-end commercials.</p>
-        <p>We start from the mathematical foundations—advection, body forces, divergence, and pressure projection—and progress step by step to complex, multi-layered explosion setups, micro-solvers, custom velocity fields, and Solaris / Karma look development.</p>
-        <p><strong>What is included:</strong> Complete commented .HIP project files, custom VEX setups, caches, and full HD breakdowns.</p>
+        <p>This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.</p>
+        <p>Starting with the equation used to create simulations, and culminating in the use of complex solvers, all of this will help you gain a deep understanding of not only <strong>WHAT</strong> these parameters do, but also <strong>HOW</strong> they work. Exploring explosion simulations is the best way to grasp the essence of all processes. So, we will craft various types of explosions and master the use of all solvers in Pyro.</p>
+        <p><strong>This course is divided into four main parts:</strong></p>
+        <p><strong>Theoretical.</strong> We will consider the Navier-Stokes equation, according to which the simulation is calculated. We will also develop our own solver to gain a comprehensive understanding of the processes involved.</p>
       `,
       chapters: [
         {
@@ -48,7 +49,24 @@ const SITE_DATA = {
           lessons: [
             "02.01. use pyro burst source 22:04",
             "02.02. pop source 34:11",
-            "02.03. jitter points 5:06"
+            "02.03. jitter points 5:06",
+            "02.04. noise setup 20:02",
+            "02.05. velocity source 13:36",
+            "02.06. rasterize attributes 7:21",
+            "02.07. dop network 15:43",
+            "02.08. divergence 36:05",
+            "02.09. repeating simulation 15:09",
+            "02.10. small fix 5:30",
+            "02.11. turbulence 24:51",
+            "02.12. disturbance 23:42",
+            "02.13. vortexconfinement 13:41",
+            "02.14. color mask 28:24",
+            "02.15. render setup 22:31",
+            "02.16. vorticles 32:42",
+            "02.17. add spikes 10:25",
+            "02.18. shockwave 22:01",
+            "02.19. dust and debris 36:50",
+            "02.20. use blur mask 21:54"
           ]
         }
       ],
