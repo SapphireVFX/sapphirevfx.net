@@ -357,15 +357,34 @@ const SITE_DATA = {
       platform: "CGCircuit & Direct",
       buyLink: "https://www.cgcircuit.com/products/houdini-fx-series-pyro-cluster-smoke?ref=f28e593208",
       buyText: "GET ON CGCIRCUIT",
-      poster: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Stop memorizing snippets—learn how to write clean, fast VEX code for custom forces, procedural growth, and attribute manipulation.",
-      modules: [
-        "01. Vectors, Matrices & Coordinate Spaces",
-        "02. Point Clouds & Custom Force Fields",
-        "03. Procedural Damage & Fracture Triggers",
-        "04. Optimizing Heavy Solver Setups"
-      ]
+      poster: "images/pyro_cluster_smoke.webp",
+      videoPreview: "https://d22wthqov94rz.cloudfront.net/5251-intro_01.mov",
+      shortDesc: "Houdini, pyro, smoke, clusters, top network",
+      fullDesc: `
+        <p style="margin-bottom:16px;">In this lesson I will cover some methods creating large scale simulations in Pyro. Inspired by “Midway”, I decided to create a scene with a destroyed ship and with a lot of smoke around. The main problem was that large-scale simulation requires a large amount of resources. Therefore, I decided to use the TOP network and clusters, which allowed us to split the simulation into parts and simulate one after another. Also, the new sparse system made it possible to add additional elements very easy. Ship model not included, you can find it on sketchfab, it`s free.</p>
+      `,
+      chapters: [
+        {
+          number: "01",
+          title: "Dust tornado",
+          meta: "13 videos · 4h 38m",
+          lessons: [
+            "01. Start scene 4:37",
+            "02. Creating source 19:34",
+            "03. Simulation setup 22:18",
+            "04. Top network for main sim 37:49",
+            "05. Cache correction 8:51",
+            "06. Main smoke render 20:11",
+            "07. Create water surface 35:49",
+            "08. Ship render 13:07",
+            "09. Compositing elements 29:53",
+            "10. Create additional smoke 31:19",
+            "11. Ship parts 41:53",
+            "12. Upper smoke 11:33",
+            "13. Final comp 17:16"
+          ]
+        }
+      ],
     },
     {
       id: "building-collapse-rbd",
