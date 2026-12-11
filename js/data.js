@@ -1,178 +1,345 @@
-const SITE_DATA = {
-  links: {
-    patreon: "https://www.patreon.com/SapphireVFX",
-    youtube: "https://www.youtube.com/@sapphirevfx",
-    cgcircuit: "https://www.cgcircuit.com/search?q=Andrii+Zamorskyi&tab=tutorials", // Встав сюди прямий лінк на свій профіль CGCircuit
-    heroVideoId: "gzVTsHXVCm8"
-  },
+document.addEventListener("DOMContentLoaded", () => {
+  renderHeaderAndFooter();
+  initCarousel();
+  renderFeedbackAndStats();
+  renderFAQs();
+  renderCatalogPage();
+  renderTutorialDetailPage();
+});
 
-  // Список туторіалів для каруселі на головній та сторінки Tutorials
-  tutorials: [
-    {
-      id: "pyro_in_depth",
-      title: "Houdini Explosions: In-Depth Pyro Simulations Techniques",
-      software: "Houdini • Pyro",
-      level: "From Beginner to Advanced",
-      duration: "19h 29m",
-      price: "$85",
-      platform: "CGCircuit & Direct",
-      buyLink: "https://www.cgcircuit.com/products/houdini-explosions-in-depth-pyro-simulations-techniques?ref=eabf60bc45",
-      poster: "images/pyro-in-depth.webp",
-      videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
-      shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
-      modules: [
-        "1.1. intro 13:37"
-        "1.2. the equations of fluids 21:09"
-        "1.3. simulation 11:16"
-        "1.4. volumes 42:52"
-        "1.5. custom solver 22:02"
-        "1.6. advection 14:26"
-        "1.7. collision 25:51"
-        "1.8. smoke solver 33:45"
-      ]
-    },
-    {
-      id: "pyro-missile-explosion",
-      title: "Cinematic Ground Impact & Pyro Blast",
-      software: "Houdini 21 • Sparse Pyro",
-      level: "All Levels",
-      duration: "4h 15m",
-      price: "Patreon Exclusive",
-      platform: "Patreon",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Master high-detail explosion dynamics, shockwave dust rings, custom temperature shading, and ACES compositing in Nuke.",
-      modules: [
-        "01. Explosion Sourcing & Velocity Advection",
-        "02. Sparse Pyro Solver Micro-Details",
-        "03. Ground Shockwave & Debris Emission",
-        "04. Blackbody Shader & Deep Compositing"
-      ]
-    },
-    {
-      id: "solaris-karma-lookdev",
-      title: "Production Lookdev & Lighting in Solaris",
-      software: "Houdini • Solaris & Karma XPU",
-      level: "Intermediate",
-      duration: "5h 10m",
-      price: "$39 / Patreon",
-      platform: "Patreon & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Transition from legacy Mantra workflows to USD, Solaris, and Karma XPU for fast volume and destruction rendering.",
-      modules: [
-        "01. USD Stage Assembly & Layering",
-        "02. Karma XPU Volume & Pyro Shading",
-        "03. AOVs, Light Path Expressions & Render Stats",
-        "04. Nuke ACEScg Slap-Comp Pipeline"
-      ]
-    },
-    {
-      id: "nuke-fx-compositing",
-      title: "Feature Film FX Compositing in Nuke",
-      software: "Foundry Nuke • ACEScg",
-      level: "Intermediate",
-      duration: "3h 50m",
-      price: "$35 / Patreon",
-      platform: "Patreon & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Integrate CG explosions, smoke, and debris into live-action plates using optical glow, heat distortion, and deep holdouts.",
-      modules: [
-        "01. Plate Prep, Denoise & Camera Tracking",
-        "02. Multi-Pass Pyro Relighting & Edge Wrap",
-        "03. Procedural Heat Haze & Atmospheric Depth",
-        "04. Lens Imperfections & Final Grain Match"
-      ]
-    },
-    {
-      id: "vex-for-fx-artists",
-      title: "Practical VEX for Everyday FX",
-      software: "Houdini • VEX & VOPs",
-      level: "Beginner - Int",
-      duration: "4h 45m",
-      price: "Patreon Tier 1+",
-      platform: "Patreon",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Stop memorizing snippets—learn how to write clean, fast VEX code for custom forces, procedural growth, and attribute manipulation.",
-      modules: [
-        "01. Vectors, Matrices & Coordinate Spaces",
-        "02. Point Clouds & Custom Force Fields",
-        "03. Procedural Damage & Fracture Triggers",
-        "04. Optimizing Heavy Solver Setups"
-      ]
-    },
-    {
-      id: "building-collapse-rbd",
-      title: "Urban Building Collapse & Dust Sims",
-      software: "Houdini • RBD & Pyro",
-      level: "Advanced",
-      duration: "7h 20m",
-      price: "$59 / Direct",
-      platform: "CGCircuit & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Full architectural demolition pipeline including concrete rebar bending, glass shattering, and massive dust plumes.",
-      modules: [
-        "01. Structural Hierarchy & Material Fracturing",
-        "02. Soft Constraints & Rebar Deformation",
-        "03. Debris Instancing & Micro-Shatter",
-        "04. Volumetric Dust Simulation & Rendering"
-      ]
+function renderHeaderAndFooter() {
+  const headerEl = document.getElementById("site-header");
+  const footerEl = document.getElementById("site-footer");
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+  if (headerEl) {
+    headerEl.innerHTML = `
+      <nav class="navbar">
+        <div class="container nav-inner">
+          <a href="index.html" class="logo-link">
+            <img src="assets/logo.png" alt="SapphireVFX" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none; align-items:center; gap:10px;">
+              <svg width="36" height="44" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 2C32 2 48 18 46 34C45 41 40 44 40 44C40 44 54 40 54 56C54 69 43 78 30 78C17 78 8 68 8 54C8 39 20 29 22 18C23 12 20 7 20 7C20 7 29 12 30 22C31 15 32 2 32 2Z" fill="#C82323"/>
+                <circle cx="31" cy="54" r="18" fill="#F25C19"/>
+                <circle cx="31" cy="54" r="3" fill="#C82323"/>
+                <circle cx="31" cy="43" r="3" fill="#C82323"/>
+                <circle cx="31" cy="65" r="3" fill="#C82323"/>
+                <circle cx="20" cy="54" r="3" fill="#C82323"/>
+                <circle cx="42" cy="54" r="3" fill="#C82323"/>
+                <circle cx="23" cy="46" r="2.7" fill="#C82323"/>
+                <circle cx="39" cy="62" r="2.7" fill="#C82323"/>
+                <circle cx="39" cy="46" r="2.7" fill="#C82323"/>
+                <circle cx="23" cy="62" r="2.7" fill="#C82323"/>
+              </svg>
+              <div class="logo-text-wrap">
+                <span class="logo-title">SAPPHIREVFX</span>
+                <span class="logo-sub">TEACH HERE</span>
+              </div>
+            </div>
+          </a>
+
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+
+          <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+              <a href="tutorials.html" class="nav-link ${currentPage === 'tutorials.html' ? 'active' : ''}">
+                TUTORIALS <span style="font-size:10px;">&#9662;</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a href="tutorials.html">All Tutorials</a></li>
+                <li><a href="${SITE_DATA.links.patreon}" target="_blank" rel="noopener">Patreon &#8599;</a></li>
+                <li><a href="${SITE_DATA.links.cgcircuit}" target="_blank" rel="noopener">CGCircuit &#8599;</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="trainings.html" class="nav-link ${currentPage === 'trainings.html' ? 'active' : ''}">TRAININGS</a>
+            </li>
+            <li class="nav-item">
+              <a href="about.html" class="nav-link ${currentPage === 'about.html' ? 'active' : ''}">ABOUT</a>
+            </li>
+            <li class="nav-item">
+              <a href="free-lessons.html" class="btn-primary nav-cta">FREE LESSONS</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    `;
+
+    const toggle = document.getElementById("mobile-toggle");
+    const menu = document.getElementById("nav-menu");
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => menu.classList.toggle("open"));
     }
-  ],
+  }
 
-  // Відгуки студентів (заміниш на свої реальні з CGCircuit / Udemy / Patreon)
-  feedback: [
-    {
-      quote: "Andrii explains complex Houdini solvers with zero fluff. The ship destruction breakdown helped me build the centerpiece shot of my FX showreel and land my first studio role.",
-      name: "MARLON CUEVA",
-      role: "FX ARTIST • FILM & COMMERCIALS",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-    },
-    {
-      quote: "Clean production-ready HIP files and practical Nuke compositing tips. Joining the Patreon gave me immediate access to setups I actually use on commercial deadlines.",
-      name: "IBRAHIM EL SALEH",
-      role: "SENIOR CG GENERALIST",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
-    }
-  ],
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="logo-text-wrap" style="margin-bottom:16px;">
+                <span class="logo-title" style="font-size:28px;">SAPPHIREVFX</span>
+                <span class="logo-sub">PRODUCTION VFX TRAINING</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:14px; max-width:320px;">
+                High-end Houdini FX simulations, Solaris/Karma lookdev, and Nuke compositing tutorials created by Andrii Zamorskyi.
+              </p>
+            </div>
+            <div>
+              <h4 class="footer-heading">NAVIGATION</h4>
+              <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tutorials.html">Tutorials</a></li>
+                <li><a href="trainings.html">Trainings</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="free-lessons.html">Free Lessons</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="footer-heading">PLATFORMS</h4>
+              <ul class="footer-links">
+                <li><a href="${SITE_DATA.links.patreon}" target="_blank" rel="noopener">Patreon Membership</a></li>
+                <li><a href="${SITE_DATA.links.youtube}" target="_blank" rel="noopener">YouTube Channel</a></li>
+                <li><a href="${SITE_DATA.links.cgcircuit}" target="_blank" rel="noopener">CGCircuit Courses</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="footer-heading">DIRECT SUPPORT</h4>
+              <ul class="footer-links">
+                <li><a href="mailto:support@sapphirevfx.net">support@sapphirevfx.net</a></li>
+                <li><a href="${SITE_DATA.links.patreon}" target="_blank" rel="noopener">Request Custom Breakdown</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>&copy; ${new Date().getFullYear()} SapphireVFX. All rights reserved.</span>
+            <span>Houdini &bull; Nuke &bull; Solaris &bull; Karma</span>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+}
 
-  // Статистика під відгуками
-  stats: [
-    { number: "13,900+", label: "YOUTUBE SUBSCRIBERS", sub: "GLOBAL VFX COMMUNITY" },
-    { number: "250+", label: "VIDEO BREAKDOWNS", sub: "HOUDINI & NUKE" },
-    { number: "10+ YRS", label: "PRODUCTION EXPERIENCE", sub: "FILM & COMMERCIAL VFX" },
-    { number: "100%", label: "PROJECT FILES", sub: "CLEAN .HIP & NUKE SCRIPTS" }
-  ],
+/* Auto-scrolling 1-by-1 Tutorial Carousel (every 5 seconds + manual arrows) */
+function initCarousel() {
+  const track = document.getElementById("tutorials-track");
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+  if (!track) return;
 
-  // Питання та відповіді (FAQs)
-  faqs: [
-    {
-      question: "How do I get access to the tutorials and project files?",
-      answer: "Most ongoing tutorials, exclusive breakdowns, and downloadable .HIP / Nuke project files are available immediately upon joining our Patreon community. Standalone flagship courses can also be purchased directly with instant access links sent to your email."
-    },
-    {
-      question: "Which software versions are used in the lessons?",
-      answer: "Lessons are recorded in modern versions of SideFX Houdini (20.5 / 21+) and Foundry Nuke using industry-standard ACEScg color pipelines. All setups are built cleanly without reliance on obscure third-party plugins."
-    },
-    {
-      question: "Are the lessons suitable for beginners in Houdini?",
-      answer: "Yes. While we cover advanced feature-film destruction and Pyro simulations, every setup is explained step-by-step from scratch—starting with core SOP workflows before moving into solvers and VEX."
-    },
-    {
-      question: "What hardware specs do you recommend for these simulations?",
-      answer: "A workstation with at least 32 GB to 64 GB of RAM, a multi-core CPU, and a modern GPU (for Karma XPU and viewport performance) is recommended. We also teach optimization and caching techniques so you can simulate efficiently on mid-range machines."
-    },
-    {
-      question: "Can I use the project files and setups in my personal showreel?",
-      answer: "Absolutely. You are encouraged to customize the setups, tweak shaders, and render your own variations to showcase in your personal FX/Compositing portfolio and demo reel."
-    }
-  ]
-};
+  // Duplicate items slightly for smooth endless wrapping
+  const items = SITE_DATA.tutorials;
+  track.innerHTML = items.map(item => `
+    <a href="tutorial-detail.html?id=${item.id}" class="tutorial-card">
+      <div class="card-top-meta">
+        <span class="card-tag">${item.platform}</span>
+        <span class="card-level">${item.duration}</span>
+      </div>
+      <div class="card-poster">
+        <img src="${item.poster}" alt="${item.title}" loading="lazy">
+        <div class="card-poster-badge">VIEW BREAKDOWN</div>
+      </div>
+      <div class="card-footer-info">
+        <h3 class="card-title">${item.title}</h3>
+        <div class="card-software">${item.software}</div>
+      </div>
+    </a>
+  `).join("");
+
+  let currentIndex = 0;
+  let autoSlideTimer = null;
+
+  function getVisibleCount() {
+    if (window.innerWidth <= 540) return 1;
+    if (window.innerWidth <= 860) return 2;
+    if (window.innerWidth <= 1100) return 3;
+    return 5;
+  }
+
+  function updateCarousel() {
+    const cards = track.querySelectorAll(".tutorial-card");
+    if (!cards.length) return;
+    const gap = 22;
+    const cardWidth = cards[0].getBoundingClientRect().width + gap;
+    const maxIndex = Math.max(0, items.length - getVisibleCount());
+    if (currentIndex > maxIndex) currentIndex = 0;
+    if (currentIndex < 0) currentIndex = maxIndex;
+    track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+  }
+
+  function slideNext() {
+    const maxIndex = Math.max(0, items.length - getVisibleCount());
+    currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+    updateCarousel();
+  }
+
+  function slidePrev() {
+    const maxIndex = Math.max(0, items.length - getVisibleCount());
+    currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+    updateCarousel();
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideTimer = setInterval(slideNext, 5000);
+  }
+
+  function stopAutoSlide() {
+    if (autoSlideTimer) clearInterval(autoSlideTimer);
+  }
+
+  if (nextBtn) nextBtn.addEventListener("click", () => { slideNext(); startAutoSlide(); });
+  if (prevBtn) prevBtn.addEventListener("click", () => { slidePrev(); startAutoSlide(); });
+
+  const wrapper = document.querySelector(".carousel-wrapper");
+  if (wrapper) {
+    wrapper.addEventListener("mouseenter", stopAutoSlide);
+    wrapper.addEventListener("mouseleave", startAutoSlide);
+  }
+
+  window.addEventListener("resize", updateCarousel);
+  startAutoSlide();
+}
+
+function renderFeedbackAndStats() {
+  const feedbackContainer = document.getElementById("feedback-grid");
+  const statsContainer = document.getElementById("stats-grid");
+
+  if (feedbackContainer) {
+    feedbackContainer.innerHTML = SITE_DATA.feedback.map(fb => `
+      <div class="feedback-card">
+        <p class="feedback-quote">"${fb.quote}"</p>
+        <div class="feedback-author">
+          <img src="${fb.avatar}" alt="${fb.name}" class="feedback-avatar">
+          <div>
+            <div class="author-name">${fb.name}</div>
+            <div class="author-role">${fb.role}</div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  if (statsContainer) {
+    statsContainer.innerHTML = SITE_DATA.stats.map(st => `
+      <div class="stat-box">
+        <div class="stat-number">${st.number}</div>
+        <div class="stat-label">${st.label}</div>
+        <div class="stat-sub">${st.sub}</div>
+      </div>
+    `).join("");
+  }
+}
+
+function renderFAQs() {
+  const faqContainer = document.getElementById("faq-list");
+  if (!faqContainer) return;
+
+  faqContainer.innerHTML = SITE_DATA.faqs.map((faq, idx) => `
+    <div class="faq-item ${idx === 0 ? 'open' : ''}">
+      <button class="faq-question">
+        <span>${faq.question}</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>${faq.answer}</p>
+      </div>
+    </div>
+  `).join("");
+
+  faqContainer.querySelectorAll(".faq-question").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.parentElement;
+      item.classList.toggle("open");
+    });
+  });
+}
+
+function renderCatalogPage() {
+  const catalogEl = document.getElementById("all-tutorials-grid");
+  if (!catalogEl) return;
+
+  catalogEl.innerHTML = SITE_DATA.tutorials.map(item => `
+    <a href="tutorial-detail.html?id=${item.id}" class="tutorial-card">
+      <div class="card-top-meta">
+        <span class="card-tag">${item.price}</span>
+        <span class="card-level">${item.duration}</span>
+      </div>
+      <div class="card-poster">
+        <img src="${item.poster}" alt="${item.title}" loading="lazy">
+        <div class="card-poster-badge">OPEN TUTORIAL</div>
+      </div>
+      <div class="card-footer-info">
+        <h3 class="card-title">${item.title}</h3>
+        <div class="card-software">${item.software}</div>
+      </div>
+    </a>
+  `).join("");
+}
+
+function renderTutorialDetailPage() {
+  const detailContainer = document.getElementById("tutorial-detail-container");
+  if (!detailContainer) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const tutorial = SITE_DATA.tutorials.find(t => t.id === id) || SITE_DATA.tutorials[0];
+
+  document.title = `${tutorial.title} | SapphireVFX`;
+
+  const detailedDescription = tutorial.fullDesc && tutorial.fullDesc.trim()
+    ? tutorial.fullDesc
+    : `<p>${tutorial.shortDesc}</p>`;
+
+  detailContainer.innerHTML = `
+    <div class="promo-grid" style="align-items:start;">
+      <div>
+        <div class="promo-media" style="margin-bottom:24px;">
+          <iframe width="100%" height="100%" src="${tutorial.videoPreview}" title="${tutorial.title}" frameborder="0" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+        </div>
+        <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:28px; border-radius:6px;">
+          <h3 style="font-size:24px; margin-bottom:16px; color:var(--accent-orange);">CURRICULUM & MODULES</h3>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:12px;">
+            ${tutorial.modules.map(m => `<li style="padding:12px 16px; background:#121214; border-left:3px solid var(--accent-orange); font-size:15px;">${m}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:36px; border-radius:6px; position:sticky; top:100px;">
+        <div class="accent-line"></div>
+        <span class="hero-kicker">${tutorial.software}</span>
+        <h1 class="section-heading" style="font-size:38px;">${tutorial.title}</h1>
+        <div class="tutorial-full-desc" style="margin-bottom:24px; color:var(--text-secondary); line-height:1.7; font-size:15px;">
+          ${detailedDescription}
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; padding:18px; background:#121214; border-radius:6px;">
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">Duration</div>
+            <div style="font-weight:700;">${tutorial.duration}</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">Skill Level</div>
+            <div style="font-weight:700;">${tutorial.level}</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">Access</div>
+            <div style="font-weight:700; color:var(--accent-orange);">${tutorial.price}</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">Project Files</div>
+            <div style="font-weight:700;">Included (.HIP)</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="${tutorial.buyLink}" target="_blank" rel="noopener" class="btn-primary" style="width:100%;">UNLOCK ON PATREON / GET ACCESS</a>
+          <a href="tutorials.html" class="btn-outline" style="width:100%;">BACK TO ALL TUTORIALS</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
