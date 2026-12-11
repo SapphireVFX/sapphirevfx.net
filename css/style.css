@@ -927,3 +927,12 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+.tutorial-detail-desc p {
+  margin-bottom: 14px;
+  line-height: 1.7;
+  color: #cfcfd4;
+}
+.tutorial-detail-desc p:last-child {
+  margin-bottom: 0;
+}
