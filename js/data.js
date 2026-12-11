@@ -426,6 +426,36 @@ const SITE_DATA = {
       name: "Marek Galczewski",
       course: "Ship Splash and Foam"
     }
+    {
+      quote: "Great course! Tons of little tricks and tips! Its great to follow, explaining everything in a good english! Thanks",
+      name: "Tom Freitag",
+      course: "Ship Splash and Foam"
+    }
+    {
+      quote: "Phenomenal Tutorial! Thank you sir! I've learned a lot,",
+      name: "anonymous (Verified)",
+      course: "Tornado FX in Houdini"
+    }
+    {
+      quote: "Can you update the course contents to above Houdini 18.0 version? I'd like to purchase but I'm learning the new RBD workflow",
+      name: "Taek Oh",
+      course: "Houdini building destruction"
+    }
+    {
+      quote: "Very well taught course--worth every penny!!!!",
+      name: "Maxim Ostromogilsky",
+      course: "Houdini building destruction"
+    }
+    {
+      quote: "Awesome teacher and awesome course. thank you a lot for this amazing course. For people who are reading this review If you wanna know the proper workflow which you won't find anywhere else for creating stunning destruction scene with all the elements and effects combined togther this course is for you. I spend almost two weeks studying it while learning vex at the same time. U need to learn vex there is no doubt about it and the more you learn the more it gets easier to understand and use. ",
+      name: "Mohamad Shammaa",
+      course: "Houdini building destruction"
+    }
+    {
+      quote: "AMAZING COURSE SO FAR!",
+      name: "Emiliano Gonzalez",
+      course: "Houdini building destruction"
+    }
   ],
 
   // Статистика під відгуками
