@@ -122,17 +122,32 @@ const SITE_DATA = {
       ],
     },
     {
-      id: "pyro-missile-explosion",
-      title: "Cinematic Ground Impact & Pyro Blast",
-      software: "Houdini 21 • Sparse Pyro",
+      id: "water_explosion",
+      title: "Water Explosion in Houdini",
+      software: "Houdini 21 • FLIP",
       level: "All Levels",
-      duration: "4h 15m",
-      price: "Patreon Exclusive",
-      platform: "Patreon",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Master high-detail explosion dynamics, shockwave dust rings, custom temperature shading, and ACES compositing in Nuke.",
+      duration: "14h 48m",
+      price: "$74.99",
+      platform: "CGCircuit & Direct",
+      buyLink: "https://www.cgcircuit.com/products/water-explosion-in-houdini?ref=d8055f5646",
+      buyText: "GET ON CGCIRCUIT",
+      poster: "images/water_explosion.webp",
+      videoPreview: "https://www.youtube.com/embed/-2HLEvKeLH4",
+      shortDesc: "Houdini, Explosion, Water, FLIP, simulation",
+      fullDesc: `
+        <p style="margin-bottom:16px;">Embark on an in-depth journey through the immersive world of large-scale water explosions with this comprehensive tutorial series, crafted specifically for those with the passion to explore Houdini. In this step-by-step guide, you'll delve into various aspects of creating both small and large-scale explosions, each varying in type and complexity.</p>
+        <p style="margin-bottom:16px;"><strong>Key Takeaways:</strong></p>
+        <p style="margin-bottom:16px;"><strong>Particle and Volumetric Simulations Mastery:</strong> Learn to combine particle simulation and volume simulation seamlessly, heightening your skills in crafting realistic water explosions.</p>
+        <p style="margin-bottom:16px;"><strong>In-Depth Understanding of FLIP Simulations:</strong> Deepen your expertise in FLIP simulation techniques, crucial for crafting high-quality explosion effects seen in game cinematics and movies.</p>
+        <p style="margin-bottom:16px;"><strong>Caching Practices:</strong> Discover how to save and utilize caches effectively, providing an optimized workflow that's crucial in handling complex explosions.</p>
+        <p style="margin-bottom:16px;"><strong>Basic workflow with Nuke:</strong> Split and assemble the explosion elements using Nuke, mastering the art of compositing. While Nuke is utilized here, you'll find the techniques applicable to any software you are familiar with.</p>
+        <p style="margin-bottom:16px;"><strong>Mantra Rendering Skills:</strong> Explore rendering layers (AOVs) using Mantra, catering to different needs and nuances of the simulation.</p>
+        <p style="margin-bottom:16px;"><strong>3-Part Detailed Learning Modules:</strong></p>
+        <p style="margin-bottom:16px;"><strong>Part 1:</strong> Delve into the basic explosion setup, with a focus on source creation, one of the most vital components in explosion simulation. Learn the intricacies of setting up FLIP and PYRO simulations and final render.</p>
+        <p style="margin-bottom:16px;"><strong>Part 2:</strong> Reproduce a large-scale nuclear explosion using an optimized setup from the first blast to save resources (using TOP).</p>
+        <p style="margin-bottom:16px;"><strong>Part 3:</strong> Explore different types of explosions with minor modifications to your existing setup.</p>
+        <p style="margin-bottom:16px;">This lesson is designed for students with certain pre-existing skills in Houdini, offering a tailored learning experience for those eager to explore particle simulation, volume simulation, Pyro, Mantra, and Nuke techniques in more depth. Whether you're looking to build a nuclear explosion for a blockbuster film or refine your understanding of large-scale explosion dynamics, this tutorial series equips you with the knowledge and tools needed.</p>
+      `,
       modules: [
         "01. Explosion Sourcing & Velocity Advection",
         "02. Sparse Pyro Solver Micro-Details",
@@ -146,9 +161,9 @@ const SITE_DATA = {
       software: "Houdini • Solaris & Karma XPU",
       level: "Intermediate",
       duration: "5h 10m",
-      price: "$39 / Patreon",
-      platform: "Patreon & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
+      price: "$74.99",
+      platform: "CGCircuit & Direct",
+      buyLink: "https://www.cgcircuit.com/products/water-explosion-in-houdini",
       poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
       videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
       shortDesc: "Transition from legacy Mantra workflows to USD, Solaris, and Karma XPU for fast volume and destruction rendering.",
