@@ -126,7 +126,7 @@ const SITE_DATA = {
       title: "Water Explosion in Houdini",
       software: "Houdini 21 • FLIP",
       level: "All Levels",
-      duration: "14h 48m",
+      duration: "14h 47m",
       price: "$74.99",
       platform: "CGCircuit & Direct",
       buyLink: "https://www.cgcircuit.com/products/water-explosion-in-houdini?ref=d8055f5646",
@@ -148,12 +148,53 @@ const SITE_DATA = {
         <p style="margin-bottom:16px;"><strong>Part 3:</strong> Explore different types of explosions with minor modifications to your existing setup.</p>
         <p style="margin-bottom:16px;">This lesson is designed for students with certain pre-existing skills in Houdini, offering a tailored learning experience for those eager to explore particle simulation, volume simulation, Pyro, Mantra, and Nuke techniques in more depth. Whether you're looking to build a nuclear explosion for a blockbuster film or refine your understanding of large-scale explosion dynamics, this tutorial series equips you with the knowledge and tools needed.</p>
       `,
-      modules: [
-        "01. Explosion Sourcing & Velocity Advection",
-        "02. Sparse Pyro Solver Micro-Details",
-        "03. Ground Shockwave & Debris Emission",
-        "04. Blackbody Shader & Deep Compositing"
-      ]
+      chapters: [
+        {
+          number: "01",
+          title: "Base water explosion",
+          meta: "12 videos · 8h 10m",
+          lessons: [
+            "01.01. Creating source 29:17",
+            "01.02. Flip simulation 43:49",
+            "01.03. Watersurface 28:33",
+            "01.04. Flip tweaking 28:04",
+            "01.05. Secondary elements 49:15",
+            "01.06. Render splashes 33:24",
+            "01.07. Bottom explosion simulation 55:15",
+            "01.08. Bottom explosion render 23:06",
+            "01.09. Create water mist 37:35",
+            "01.10. Render setup 58:35",
+            "01.11. Finalizing part 1 61:52",
+            "01.12. Finalizing part 2 41:36"
+          ]
+        },
+        {
+          number: "02",
+          title: "Nuclear water explosion",
+          meta: "8 videos · 5h 30m",
+          lessons: [
+            "02.01. Source for nuke 69:50",
+            "02.02. Nuke flip 34:33",
+            "02.03. Clusters setup 38:47",
+            "02.04. Bottom splash source 47:04",
+            "02.05. Bottom flip splash 33:50",
+            "02.06. Bottom splash render 28:14",
+            "02.07. Volume mist 48:55",
+            "02.08. Render elements 29:29"
+          ]
+        },
+        {
+          number: "03",
+          title: "Different explosions setup",
+          meta: "3 videos · 1h 6m",
+          lessons: [
+            "03.01. Additional explosion setup 26:55",
+            "03.02. Combining elements 8:52",
+            "03.03. Merge explosions 31:04"
+          ]
+        },
+        
+      ],
     },
     {
       id: "solaris-karma-lookdev",
