@@ -936,3 +936,14 @@ a {
 .tutorial-detail-desc p:last-child {
   margin-bottom: 0;
 }
+#feedback-grid {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#feedback-grid .feedback-card {
+  max-width: 100%;
+  min-width: 0;
+}
