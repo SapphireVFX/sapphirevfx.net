@@ -213,6 +213,7 @@ const SITE_DATA = {
         <p style="margin-bottom:16px;">In this series of tutorials, we will look at creating splashes and foam from a floating ship. Simulation, on the one hand, is rather banal. But it has a number of features. Much depends on the type of ship, the height of the waves, or simply on the director's vision - "I want a lot of foam and spray flying in all directions." Even in the same film, in neighboring scenes, you can see that the foam is different in its appearance - it all depends on the angle and distance of the camera, the composition of the picture. That is why it is important to know not only the process of creating foam, but also to control it as we / client need.</p>
         <p style="margin-bottom:16px;">In addition, flip simulation itself is quite a resource-intensive process, especially if we are talking about a large distance of movement. Therefore, optimization will also be a significant part of these videos.</p>
         <p style="margin-bottom:16px;">And, of course, we will not bypass the new features of Houdini version 19.5 - new possibilities for creating and configuring a container, collisions, camera optimization, upresing already finished simulation, Kelvin wakes and much more will be studied in these lessons.</p>
+      `,
       chapters: [
         {
           number: "01",
@@ -281,97 +282,67 @@ const SITE_DATA = {
       ],
     },
     {
-      id: "nuke-fx-compositing",
-      title: "Feature Film FX Compositing in Nuke",
-      software: "Foundry Nuke • ACEScg",
-      level: "Intermediate",
-      duration: "3h 50m",
-      price: "$35 / Patreon",
-      platform: "Patreon & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
+      id: "tornado_fx",
+      title: "Tornado FX in Houdini",
+      software: "Hudini • POP & Pyro",
+      level: "Everybody",
+      duration: "8h 5m",
+      price: "$75",
+      platform: "CGCircuit & Direct",
+      buyLink: "https://www.cgcircuit.com/products/tornado-fx-in-houdini?ref=1f630e978f",
       buyText: "GET ON CGCIRCUIT",
-      poster: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Integrate CG explosions, smoke, and debris into live-action plates using optical glow, heat distortion, and deep holdouts.",
+      poster: "images/tornado_fx.webp",
+      videoPreview: "https://www.youtube.com/embed/xEfuzxDWwjA",
+      shortDesc: "Tornado, fx, houdini, lessons, pyro",
+      fullDesc: `
+        <p style="margin-bottom:16px;">In these lessons, we will create several different types of tornadoes. From small dust to huge deadly ones. And at the and, play with the fire. We will learn how to use manually created forces.  For simulating particles and in the pyro system. Using cache, applying materials, and compositing examples. All this and much more, you will learn by watching these videos.</p>
+      `,
       chapters: [
         {
           number: "01",
-          title: "Solver theory",
-          meta: "8 videos · 3h 4m",
+          title: "Dust tornado",
+          meta: "13 videos · 4h 38m",
           lessons: [
-            "1.1. intro 13:37",
-            "1.2. the equations of fluids 21:09",
-            "1.3. simulation 11:16",
-            "1.4. volumes 42:52",
-            "1.5. custom solver 22:02",
-            "1.6. advection 14:26",
-            "1.7. collision 25:51",
-            "1.8. smoke solver 33:45"
+            "1. creating curve 13:16",
+            "2. pop network 21:37",
+            "3. add forces 16:46",
+            "4. adjust forces 21:33",
+            "5. save particles 17:23",
+            "6. pyro source 8:06",
+            "7. pyro simulation 23:18",
+            "8. render 17:43",
+            "9. adding noise 33:09",
+            "10. extra layers 27:12",
+            "11. bottom vortex 43:16",
+            "12. create debris 27:16",
+            "13. compositing 7:46"
           ]
         },
         {
           number: "02",
-          title: "Ground explosion",
-          meta: "20 videos · 6h 51m",
+          title: "Wide tornado",
+          meta: "5 videos · 1h 17m",
           lessons: [
-            "02.01. use pyro burst source 22:04",
-            "02.02. pop source 34:11",
-            "02.03. jitter points 5:06",
-            "02.04. noise setup 20:02",
-            "02.05. velocity source 13:36",
-            "02.06. rasterize attributes 7:21",
-            "02.07. dop network 15:43",
-            "02.08. divergence 36:05",
-            "02.09. repeating simulation 15:09",
-            "02.10. small fix 5:30",
-            "02.11. turbulence 24:51",
-            "02.12. disturbance 23:42",
-            "02.13. vortexconfinement 13:41",
-            "02.14. color mask 28:24",
-            "02.15. render setup 22:31",
-            "02.16. vorticles 32:42",
-            "02.17. add spikes 10:25",
-            "02.18. shockwave 22:01",
-            "02.19. dust and debris 36:50",
-            "02.20. use blur mask 21:54"
+            "14. wide tornado 31:32",
+            "15. shape improvement 12:31",
+            "16. wide render 11:14",
+            "17. wide bottom vortex 14:22",
+            "18. render 7:58"
           ]
         },
         {
           number: "03",
-          title: "Big explosion",
-          meta: "16 videos · 6h 31m",
+          title: "Fire tornado",
+          meta: "8 videos · 2h 9m",
           lessons: [
-            "03.01. explosion source 31:58",
-            "03.02. dop setup 33:33",
-            "03.03. microsolvers 27:17",
-            "03.04. extra source 26:47",
-            "03.05. tweaking source 11:34",
-            "03.06. add color mask 24:43",
-            "03.07. additional simulation 15:29",
-            "03.08. render core simulation 30:44",
-            "03.09. render dust simulation 32:04",
-            "03.10. shockwave simulation 25:08",
-            "03.11. shockwave improvement 11:56",
-            "03.12. shockwave render 11:56",
-            "03.13. final fixes 9:55",
-            "03.14. debris simulation 51:52",
-            "03.15. noise from rest 22:21",
-            "03.16. smoke solver sparse 24:12"
-          ]
-        },
-        {
-          number: "04",
-          title: "Fuel explosion",
-          meta: "8 videos · 3h 00m",
-          lessons: [
-            "04.01. legacy pyro solver 30:25",
-            "04.02. sparse pyro solver 25:42",
-            "04.03. sop pyro solver 17:09",
-            "04.04. fuel explosion 38:12",
-            "04.05. fuel explosion variations 17:04",
-            "04.06. multiple explosions 12:26",
-            "04.07. multiple wedge explosions 31:13",
-            "04.08. final renders 8:39"
+            "19. fire vortex source 10:18",
+            "20. fire vortex forces 19:16",
+            "21. flame simulation 21:44",
+            "22. add smoke 7:51",
+            "23. render setup 13:56",
+            "24. bottom fire vortex 24:12",
+            "25. sparks 20:35",
+            "26. fire compositing 12:04"
           ]
         }
       ],
