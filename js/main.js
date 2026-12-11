@@ -264,54 +264,65 @@ function renderFeedbackAndStats() {
     let index = 0;
 
     function syncFeedbackLayout() {
-      if (!track) return;
-      const cards = track.querySelectorAll(".feedback-card");
-      const perView = window.innerWidth <= 860 ? 1 : 2;
-      cards.forEach(card => {
-        card.style.flex = perView === 1
-          ? "0 0 100%"
-          : `0 0 calc((100% - ${gap}px) / 2)`;
-      });
-      const maxIndex = Math.max(0, cards.length - perView);
-      if (index > maxIndex) index = 0;
-      if (index < 0) index = maxIndex;
-      const cardWidth = cards[0] ? cards[0].getBoundingClientRect().width + gap : 0;
-      track.style.transform = `translateX(-${index * cardWidth}px)`;
-    }
+  if (!track) return;
+  const viewport = document.getElementById("feedback-viewport");
+  const cards = track.querySelectorAll(".feedback-card");
+  if (!viewport || !cards.length) return;
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        const cards = track.querySelectorAll(".feedback-card");
-        const perView = window.innerWidth <= 860 ? 1 : 2;
-        const maxIndex = Math.max(0, cards.length - perView);
-        index = index <= 0 ? maxIndex : index - 1;
-        syncFeedbackLayout();
-      });
-    }
+  feedbackContainer.style.display = "block";
+  feedbackContainer.style.width = "100%";
+  feedbackContainer.style.maxWidth = "100%";
+  feedbackContainer.style.overflow = "hidden";
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        const cards = track.querySelectorAll(".feedback-card");
-        const perView = window.innerWidth <= 860 ? 1 : 2;
-        const maxIndex = Math.max(0, cards.length - perView);
-        index = index >= maxIndex ? 0 : index + 1;
-        syncFeedbackLayout();
-      });
-    }
+  const perView = window.innerWidth <= 860 ? 1 : 2;
+  const usableWidth = viewport.clientWidth;
+  const cardWidth = Math.max(200, (usableWidth - gap * (perView - 1)) / perView);
 
-    window.addEventListener("resize", syncFeedbackLayout);
+  cards.forEach(card => {
+    card.style.flex = `0 0 ${cardWidth}px`;
+    card.style.width = `${cardWidth}px`;
+    card.style.maxWidth = `${cardWidth}px`;
+    card.style.minWidth = "0";
+  });
+
+  const maxIndex = Math.max(0, cards.length - perView);
+  if (index > maxIndex) index = 0;
+  if (index < 0) index = maxIndex;
+
+  track.style.transform = `translateX(-${index * (cardWidth + gap)}px)`;
+}
+
+if (prevBtn) {
+  prevBtn.addEventListener("click", () => {
+    const cards = track.querySelectorAll(".feedback-card");
+    const perView = window.innerWidth <= 860 ? 1 : 2;
+    const maxIndex = Math.max(0, cards.length - perView);
+    index = index <= 0 ? maxIndex : index - 1;
     syncFeedbackLayout();
-  }
+  });
+}
 
-  if (statsContainer) {
-    statsContainer.innerHTML = SITE_DATA.stats.map(st => `
-      <div class="stat-box">
-        <div class="stat-number">${st.number}</div>
-        <div class="stat-label">${st.label}</div>
-        <div class="stat-sub">${st.sub}</div>
-      </div>
-    `).join("");
-  }
+if (nextBtn) {
+  nextBtn.addEventListener("click", () => {
+    const cards = track.querySelectorAll(".feedback-card");
+    const perView = window.innerWidth <= 860 ? 1 : 2;
+    const maxIndex = Math.max(0, cards.length - perView);
+    index = index >= maxIndex ? 0 : index + 1;
+    syncFeedbackLayout();
+  });
+}
+
+window.addEventListener("resize", syncFeedbackLayout);
+requestAnimationFrame(syncFeedbackLayout);
+
+if (statsContainer) {
+  statsContainer.innerHTML = SITE_DATA.stats.map(st => `
+    <div class="stat-box">
+      <div class="stat-number">${st.number}</div>
+      <div class="stat-label">${st.label}</div>
+      <div class="stat-sub">${st.sub}</div>
+    </div>
+  `).join("");
 }
 
 function renderFAQs() {
