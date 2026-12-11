@@ -377,7 +377,7 @@ const SITE_DATA = {
       platform: "CGCircuit & Direct",
       buyLink: "https://www.patreon.com/SapphireVFX",
       poster: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+      videoPreview: "https://d22wthqov94rz.cloudfront.net/5251-intro_01.mov",
       shortDesc: "Full architectural demolition pipeline including concrete rebar bending, glass shattering, and massive dust plumes.",
       modules: [
         "01. Structural Hierarchy & Material Fracturing",
