@@ -20,6 +20,11 @@ const SITE_DATA = {
       poster: "images/pyro-in-depth.webp",
       videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
       shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
+      fullDesc: `
+        <p>In this nearly 20-hour deep dive into Houdini Pyro FX, you will master the core physics, solver architecture, and production workflows used in feature films and high-end commercials.</p>
+        <p>We start from the mathematical foundations—advection, body forces, divergence, and pressure projection—and progress step by step to complex, multi-layered explosion setups, micro-solvers, custom velocity fields, and Solaris / Karma look development.</p>
+        <p><strong>What is included:</strong> Complete commented .HIP project files, custom VEX setups, caches, and full HD breakdowns.</p>
+      `,
       modules: [
         "1.1. intro 13:37"
         "1.2. the equations of fluids 21:09"
