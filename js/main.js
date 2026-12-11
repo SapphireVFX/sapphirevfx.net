@@ -123,7 +123,6 @@ function renderHeaderAndFooter() {
   }
 }
 
-/* Auto-scrolling 1-by-1 Tutorial Carousel (every 5 seconds + manual arrows) */
 function initCarousel() {
   const track = document.getElementById("tutorials-track");
   const prevBtn = document.getElementById("carousel-prev");
@@ -216,6 +215,11 @@ function renderFeedbackAndStats() {
   const statsContainer = document.getElementById("stats-grid");
 
   if (feedbackContainer) {
+    feedbackContainer.style.display = "block";
+    feedbackContainer.style.width = "100%";
+    feedbackContainer.style.maxWidth = "100%";
+    feedbackContainer.style.overflow = "hidden";
+
     const gap = 22;
     feedbackContainer.innerHTML = `
       <div style="position:relative; display:flex; align-items:center;">
@@ -223,16 +227,16 @@ function renderFeedbackAndStats() {
           type="button"
           id="feedback-prev"
           aria-label="Previous feedback"
-          style="position:absolute; left:-16px; z-index:3; width:40px; height:40px; border-radius:50%; background:#17171a; border:1px solid var(--border-color); color:#fff; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+          style="position:absolute; left:4px; z-index:3; width:40px; height:40px; border-radius:50%; background:#17171a; border:1px solid var(--border-color); color:#fff; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
         >&#8249;</button>
 
-        <div id="feedback-viewport" style="overflow:hidden; width:100%;">
+        <div id="feedback-viewport" style="overflow:hidden; width:100%; padding:0 36px; box-sizing:border-box;">
           <div id="feedback-track" style="display:flex; gap:${gap}px; transition:transform 0.35s ease;">
             ${SITE_DATA.feedback.map(fb => {
               const initials = getInitials(fb.name);
               const courseTitle = (fb.course || fb.lesson || "").trim();
               return `
-                <div class="feedback-card" style="flex:0 0 calc((100% - ${gap}px) / 2); box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="feedback-card" style="flex:0 0 50%; box-sizing:border-box; min-width:0; display:flex; flex-direction:column; justify-content:space-between;">
                   <p class="feedback-quote">"${fb.quote}"</p>
                   <div style="display:flex; align-items:center; gap:14px; margin-top:20px;">
                     <div style="width:46px; height:46px; border-radius:50%; background:#18181c; border:1px solid var(--border-color); color:var(--accent-orange); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; letter-spacing:0.5px; flex-shrink:0;">
@@ -253,7 +257,7 @@ function renderFeedbackAndStats() {
           type="button"
           id="feedback-next"
           aria-label="Next feedback"
-          style="position:absolute; right:-16px; z-index:3; width:40px; height:40px; border-radius:50%; background:#17171a; border:1px solid var(--border-color); color:#fff; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+          style="position:absolute; right:4px; z-index:3; width:40px; height:40px; border-radius:50%; background:#17171a; border:1px solid var(--border-color); color:#fff; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
         >&#8250;</button>
       </div>
     `;
@@ -264,58 +268,54 @@ function renderFeedbackAndStats() {
     let index = 0;
 
     function syncFeedbackLayout() {
-  if (!track) return;
-  const viewport = document.getElementById("feedback-viewport");
-  const cards = track.querySelectorAll(".feedback-card");
-  if (!viewport || !cards.length) return;
+      if (!track) return;
+      const viewport = document.getElementById("feedback-viewport");
+      const cards = track.querySelectorAll(".feedback-card");
+      if (!viewport || !cards.length) return;
 
-  feedbackContainer.style.display = "block";
-  feedbackContainer.style.width = "100%";
-  feedbackContainer.style.maxWidth = "100%";
-  feedbackContainer.style.overflow = "hidden";
+      const perView = window.innerWidth <= 860 ? 1 : 2;
+      const usableWidth = viewport.clientWidth;
+      const cardWidth = Math.max(200, (usableWidth - gap * (perView - 1)) / perView);
 
-  const perView = window.innerWidth <= 860 ? 1 : 2;
-  const usableWidth = viewport.clientWidth;
-  const cardWidth = Math.max(200, (usableWidth - gap * (perView - 1)) / perView);
+      cards.forEach(card => {
+        card.style.flex = `0 0 ${cardWidth}px`;
+        card.style.width = `${cardWidth}px`;
+        card.style.maxWidth = `${cardWidth}px`;
+        card.style.minWidth = "0";
+      });
 
-  cards.forEach(card => {
-    card.style.flex = `0 0 ${cardWidth}px`;
-    card.style.width = `${cardWidth}px`;
-    card.style.maxWidth = `${cardWidth}px`;
-    card.style.minWidth = "0";
-  });
+      const maxIndex = Math.max(0, cards.length - perView);
+      if (index > maxIndex) index = 0;
+      if (index < 0) index = maxIndex;
 
-  const maxIndex = Math.max(0, cards.length - perView);
-  if (index > maxIndex) index = 0;
-  if (index < 0) index = maxIndex;
+      track.style.transform = `translateX(-${index * (cardWidth + gap)}px)`;
+    }
 
-  track.style.transform = `translateX(-${index * (cardWidth + gap)}px)`;
-}
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        const cards = track.querySelectorAll(".feedback-card");
+        const perView = window.innerWidth <= 860 ? 1 : 2;
+        const maxIndex = Math.max(0, cards.length - perView);
+        index = index <= 0 ? maxIndex : index - 1;
+        syncFeedbackLayout();
+      });
+    }
 
-if (prevBtn) {
-  prevBtn.addEventListener("click", () => {
-    const cards = track.querySelectorAll(".feedback-card");
-    const perView = window.innerWidth <= 860 ? 1 : 2;
-    const maxIndex = Math.max(0, cards.length - perView);
-    index = index <= 0 ? maxIndex : index - 1;
-    syncFeedbackLayout();
-  });
-}
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const cards = track.querySelectorAll(".feedback-card");
+        const perView = window.innerWidth <= 860 ? 1 : 2;
+        const maxIndex = Math.max(0, cards.length - perView);
+        index = index >= maxIndex ? 0 : index + 1;
+        syncFeedbackLayout();
+      });
+    }
 
-if (nextBtn) {
-  nextBtn.addEventListener("click", () => {
-    const cards = track.querySelectorAll(".feedback-card");
-    const perView = window.innerWidth <= 860 ? 1 : 2;
-    const maxIndex = Math.max(0, cards.length - perView);
-    index = index >= maxIndex ? 0 : index + 1;
-    syncFeedbackLayout();
-  });
-}
+    window.addEventListener("resize", syncFeedbackLayout);
+    requestAnimationFrame(syncFeedbackLayout);
+  }
 
-window.addEventListener("resize", syncFeedbackLayout);
-requestAnimationFrame(syncFeedbackLayout);
-
-if (statsContainer) {
+  if (statsContainer) {
     statsContainer.innerHTML = SITE_DATA.stats.map(st => `
       <div class="stat-box">
         <div class="stat-number">${st.number}</div>
@@ -325,6 +325,7 @@ if (statsContainer) {
     `).join("");
   }
 }
+
 function renderFAQs() {
   const faqContainer = document.getElementById("faq-list");
   if (!faqContainer) return;
