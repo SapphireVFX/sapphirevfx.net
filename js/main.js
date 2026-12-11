@@ -280,6 +280,44 @@ function renderCatalogPage() {
   `).join("");
 }
 
+function renderCurriculumHTML(tutorial) {
+  if (Array.isArray(tutorial.chapters) && tutorial.chapters.length > 0) {
+    return tutorial.chapters.map((ch, idx) => {
+      const chapterNum = ch.number || String(idx + 1).padStart(2, "0");
+      const lessons = Array.isArray(ch.lessons) ? ch.lessons : [];
+      return `
+        <div style="background:#121214; border:1px solid var(--border-color); border-radius:6px; overflow:hidden; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:#17171a; border-bottom:1px solid var(--border-color);">
+            <div style="font-size:26px; font-weight:800; color:var(--accent-orange); line-height:1; min-width:34px;">${chapterNum}</div>
+            <div style="flex:1;">
+              <div style="font-size:17px; font-weight:700; color:#fff;">${ch.title}</div>
+              ${ch.meta ? `<div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${ch.meta}</div>` : ""}
+            </div>
+          </div>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; padding:14px;">
+            ${lessons.map(lesson => `
+              <li style="padding:11px 16px; background:#0e0e10; border-left:3px solid var(--accent-orange); border-radius:3px; font-size:15px; color:var(--text-secondary);">
+                ${lesson}
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const fallbackModules = Array.isArray(tutorial.modules) ? tutorial.modules : [];
+  return `
+    <ul style="list-style:none; display:flex; flex-direction:column; gap:12px;">
+      ${fallbackModules.map(m => `
+        <li style="padding:12px 16px; background:#121214; border-left:3px solid var(--accent-orange); font-size:15px;">
+          ${m}
+        </li>
+      `).join("")}
+    </ul>
+  `;
+}
+
 function renderTutorialDetailPage() {
   const detailContainer = document.getElementById("tutorial-detail-container");
   if (!detailContainer) return;
@@ -301,10 +339,8 @@ function renderTutorialDetailPage() {
           <iframe width="100%" height="100%" src="${tutorial.videoPreview}" title="${tutorial.title}" frameborder="0" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
         </div>
         <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:28px; border-radius:6px;">
-          <h3 style="font-size:24px; margin-bottom:16px; color:var(--accent-orange);">CURRICULUM & MODULES</h3>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:12px;">
-            ${tutorial.modules.map(m => `<li style="padding:12px 16px; background:#121214; border-left:3px solid var(--accent-orange); font-size:15px;">${m}</li>`).join("")}
-          </ul>
+          <h3 style="font-size:24px; margin-bottom:18px; color:var(--accent-orange);">CURRICULUM & MODULES</h3>
+          ${renderCurriculumHTML(tutorial)}
         </div>
       </div>
 
