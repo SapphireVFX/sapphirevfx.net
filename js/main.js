@@ -343,4 +343,3 @@ function renderTutorialDetailPage() {
     </div>
   `;
 }
-```[cite: 20, 21, 23]
