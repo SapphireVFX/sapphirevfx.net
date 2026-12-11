@@ -203,24 +203,49 @@ function initCarousel() {
   startAutoSlide();
 }
 
+function getInitials(name = "") {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 function renderFeedbackAndStats() {
   const feedbackContainer = document.getElementById("feedback-grid");
   const statsContainer = document.getElementById("stats-grid");
 
   if (feedbackContainer) {
     feedbackContainer.innerHTML = SITE_DATA.feedback.map(fb => {
-      const courseTitle = fb.course || fb.lesson || "";
+      const initials = getInitials(fb.name);
+      const courseTitle = (fb.course || fb.lesson || "").trim();
+
       return `
         <div class="feedback-card">
           <p class="feedback-quote">"${fb.quote}"</p>
-          <div style="margin-top:16px;">
-            <div class="author-name">${fb.name}</div>
-            ${courseTitle ? `<div class="author-role">${courseTitle}</div>` : ""}
+          <div style="display:flex; align-items:center; gap:14px; margin-top:20px;">
+            <div style="width:46px; height:46px; border-radius:50%; background:#18181c; border:1px solid var(--border-color); color:var(--accent-orange); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; letter-spacing:0.5px; flex-shrink:0;">
+              ${initials}
+            </div>
+            <div>
+              <div class="author-name" style="color:var(--accent-orange);">${fb.name || ""}</div>
+              ${courseTitle ? `<div class="author-role">${courseTitle}</div>` : ""}
+            </div>
           </div>
         </div>
       `;
     }).join("");
   }
+
+  if (statsContainer) {
+    statsContainer.innerHTML = SITE_DATA.stats.map(st => `
+      <div class="stat-box">
+        <div class="stat-number">${st.number}</div>
+        <div class="stat-label">${st.label}</div>
+        <div class="stat-sub">${st.sub}</div>
+      </div>
+    `).join("");
+  }
+}
 
   if (statsContainer) {
     statsContainer.innerHTML = SITE_DATA.stats.map(st => `
