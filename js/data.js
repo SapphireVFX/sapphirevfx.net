@@ -417,16 +417,14 @@ const SITE_DATA = {
   // Відгуки студентів (заміниш на свої реальні з CGCircuit / Udemy / Patreon)
   feedback: [
     {
-      quote: "Andrii explains complex Houdini solvers with zero fluff. The ship destruction breakdown helped me build the centerpiece shot of my FX showreel and land my first studio role.",
-      name: "MARLON CUEVA",
-      role: "FX ARTIST • FILM & COMMERCIALS",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+      quote: "Really good course! As mentioned below, lots of tips and tricks. Also great understandable technical explanation.",
+      name: "Emre Nevonen",
+      course: "Ship Splash and Foam"
     },
     {
-      quote: "Clean production-ready HIP files and practical Nuke compositing tips. Joining the Patreon gave me immediate access to setups I actually use on commercial deadlines.",
-      name: "IBRAHIM EL SALEH",
-      role: "SENIOR CG GENERALIST",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+      quote: "Amazing course! Author really well explaining what he is doing on each step of the course. There are a few moments when the teacher does not explain a given thing from totally basics, but considering that this is an advanced course, it is really understandable and so well guided that even a person who has run the SideFX Houdini for the first time (and I'm that person ;) is able not only to follow the course but also understand how it works and make own animation right after finishing learning. ",
+      name: "Marek Galczewski",
+      course: "Ship Splash and Foam"
     }
   ],
 
