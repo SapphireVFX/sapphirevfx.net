@@ -387,22 +387,29 @@ const SITE_DATA = {
       ]
     },
     {
-      id: "building-collapse-rbd",
-      title: "Urban Building Collapse & Dust Sims",
-      software: "Houdini • RBD & Pyro",
-      level: "Advanced",
-      duration: "7h 20m",
-      price: "$59 / Direct",
+      id: "city_flooding",
+      title: "City flooding. Houdini.",
+      software: "Houdini • FLIP",
+      level: "Beginner - Int",
+      duration: "4h 7m",
+      price: "$75",
       platform: "CGCircuit & Direct",
-      buyLink: "https://www.patreon.com/SapphireVFX",
-      poster: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://d22wthqov94rz.cloudfront.net/5251-intro_01.mov",
-      shortDesc: "Full architectural demolition pipeline including concrete rebar bending, glass shattering, and massive dust plumes.",
+      buyLink: "https://www.cgcircuit.com/products/city-flooding-houdini?ref=5fbb6680ff",
+      buyText: "GET ON CGCIRCUIT",
+      poster: "images/city_flooding.webp",
+      videoPreview: "https://d22wthqov94rz.cloudfront.net/5032-intro.mp4",
+      shortDesc: "Houdini VFX, Liquid simulations",
+      fullDesc: `
+        <p style="margin-bottom:16px;"> In this lesson we will learn the fluid simulation in Houdini, using, as an example, the city flooding scene. Go throw the all stages of creating a simulation, starting with the source, ending with rendering and compositing. Make a FLIP simulation, white water tool for splashes and mantra as render engine. As an example, used export to 3Ds max for rendering in V-Ray and Krakatoa.</p>
+      `,
       modules: [
-        "01. Structural Hierarchy & Material Fracturing",
-        "02. Soft Constraints & Rebar Deformation",
-        "03. Debris Instancing & Micro-Shatter",
-        "04. Volumetric Dust Simulation & Rendering"
+        "1. flip source 12:25",
+        "2. water simulation 57:09",
+        "3. whitewater 53:26",
+        "4. render 42:04",
+        "5. additional splashes 25:28",
+        "6. export to 3ds max 26:07",
+        "7. compositing 31:15"
       ]
     }
   ],
