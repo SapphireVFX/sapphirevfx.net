@@ -197,23 +197,88 @@ const SITE_DATA = {
       ],
     },
     {
-      id: "solaris-karma-lookdev",
-      title: "Production Lookdev & Lighting in Solaris",
-      software: "Houdini • Solaris & Karma XPU",
+      id: "ship_splash_foam",
+      title: "Ship splash and foam",
+      software: "Houdini • FLIP",
       level: "Intermediate",
-      duration: "5h 10m",
-      price: "$74.99",
+      duration: "22h 38m",
+      price: "$85",
       platform: "CGCircuit & Direct",
-      buyLink: "https://www.cgcircuit.com/products/water-explosion-in-houdini",
-      poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-      videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
-      shortDesc: "Transition from legacy Mantra workflows to USD, Solaris, and Karma XPU for fast volume and destruction rendering.",
-      modules: [
-        "01. USD Stage Assembly & Layering",
-        "02. Karma XPU Volume & Pyro Shading",
-        "03. AOVs, Light Path Expressions & Render Stats",
-        "04. Nuke ACEScg Slap-Comp Pipeline"
-      ]
+      buyLink: "https://www.cgcircuit.com/products/ship-splash-and-foam?ref=54e8797bb7",
+      buyText: "GET ON CGCIRCUIT",
+      poster: "images/ship_splash_foam.webp",
+      videoPreview: "https://www.youtube.com/embed/xo8odfiJHSA",
+      shortDesc: "Houdini, FLIP simulation, splash, foam, ocean",
+      fullDesc: `
+        <p style="margin-bottom:16px;">In this series of tutorials, we will look at creating splashes and foam from a floating ship. Simulation, on the one hand, is rather banal. But it has a number of features. Much depends on the type of ship, the height of the waves, or simply on the director's vision - "I want a lot of foam and spray flying in all directions." Even in the same film, in neighboring scenes, you can see that the foam is different in its appearance - it all depends on the angle and distance of the camera, the composition of the picture. That is why it is important to know not only the process of creating foam, but also to control it as we / client need.</p>
+        <p style="margin-bottom:16px;">In addition, flip simulation itself is quite a resource-intensive process, especially if we are talking about a large distance of movement. Therefore, optimization will also be a significant part of these videos.</p>
+        <p style="margin-bottom:16px;">And, of course, we will not bypass the new features of Houdini version 19.5 - new possibilities for creating and configuring a container, collisions, camera optimization, upresing already finished simulation, Kelvin wakes and much more will be studied in these lessons.</p>
+      chapters: [
+        {
+          number: "01",
+          title: "Basic simulation",
+          meta: "13 videos · 12h 12m",
+          lessons: [
+            "1.01. start information 29:00",
+            "1.02. scene setup 58:27",
+            "1.03. velocity control 26:29",
+            "1.04. nose splash 94:01",
+            "1.05. engine source 88:17",
+            "1.06. adding waves 31:36",
+            "1.07. creating mesh 83:01",
+            "1.08. whitewater 82:51",
+            "1.09. flip mesh render 46:12",
+            "1.09.01 displacement mask 35:18",
+            "1.10. whitewater volume render 75:13",
+            "1.11. whitewter particle render 51:45",
+            "1.12. render tweaking 29:56"
+          ]
+        },
+        {
+          number: "02",
+          title: "Long distance foam",
+          meta: "4 videos · 3h 12m",
+          lessons: [
+            "2.01. long distance foam 76:14",
+            "2.02. foam asset 49:03",
+            "2.03. render setup 40:55",
+            "2.04. kelvin wake 26:43"
+          ]
+        },
+        {
+          number: "03",
+          title: "Upresing simulation",
+          meta: "2 videos · 1h 30m",
+          lessons: [
+            "3.01. new houdini 19 setup 41:43",
+            "3.02. upres simulation 48:50"
+          ]
+        },
+        {
+          number: "04",
+          title: "Big wave setup",
+          meta: "9 videos · 5h 9m",
+          lessons: [
+            "4.01. big wave setup 56:25",
+            "4.02. mesh render 27:14",
+            "4.03. foam setup 36:03",
+            "4.04. flip splash source 49:54",
+            "4.05. flip splash setup 23:18",
+            "4.06. flip splash swirl 32:59",
+            "4.07. splash particles fade 42:41",
+            "4.08. mist 29:01",
+            "4.09. final render 12:00"
+          ]
+        },
+        {
+          number: "05",
+          title: "Compositing",
+          meta: "1 video · 31m",
+          lessons: [
+            "5.01. compositing examples 33:31"
+          ]
+        }
+      ],
     },
     {
       id: "nuke-fx-compositing",
@@ -224,15 +289,92 @@ const SITE_DATA = {
       price: "$35 / Patreon",
       platform: "Patreon & Direct",
       buyLink: "https://www.patreon.com/SapphireVFX",
+      buyText: "GET ON CGCIRCUIT",
       poster: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=600&q=80",
       videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
       shortDesc: "Integrate CG explosions, smoke, and debris into live-action plates using optical glow, heat distortion, and deep holdouts.",
-      modules: [
-        "01. Plate Prep, Denoise & Camera Tracking",
-        "02. Multi-Pass Pyro Relighting & Edge Wrap",
-        "03. Procedural Heat Haze & Atmospheric Depth",
-        "04. Lens Imperfections & Final Grain Match"
-      ]
+      chapters: [
+        {
+          number: "01",
+          title: "Solver theory",
+          meta: "8 videos · 3h 4m",
+          lessons: [
+            "1.1. intro 13:37",
+            "1.2. the equations of fluids 21:09",
+            "1.3. simulation 11:16",
+            "1.4. volumes 42:52",
+            "1.5. custom solver 22:02",
+            "1.6. advection 14:26",
+            "1.7. collision 25:51",
+            "1.8. smoke solver 33:45"
+          ]
+        },
+        {
+          number: "02",
+          title: "Ground explosion",
+          meta: "20 videos · 6h 51m",
+          lessons: [
+            "02.01. use pyro burst source 22:04",
+            "02.02. pop source 34:11",
+            "02.03. jitter points 5:06",
+            "02.04. noise setup 20:02",
+            "02.05. velocity source 13:36",
+            "02.06. rasterize attributes 7:21",
+            "02.07. dop network 15:43",
+            "02.08. divergence 36:05",
+            "02.09. repeating simulation 15:09",
+            "02.10. small fix 5:30",
+            "02.11. turbulence 24:51",
+            "02.12. disturbance 23:42",
+            "02.13. vortexconfinement 13:41",
+            "02.14. color mask 28:24",
+            "02.15. render setup 22:31",
+            "02.16. vorticles 32:42",
+            "02.17. add spikes 10:25",
+            "02.18. shockwave 22:01",
+            "02.19. dust and debris 36:50",
+            "02.20. use blur mask 21:54"
+          ]
+        },
+        {
+          number: "03",
+          title: "Big explosion",
+          meta: "16 videos · 6h 31m",
+          lessons: [
+            "03.01. explosion source 31:58",
+            "03.02. dop setup 33:33",
+            "03.03. microsolvers 27:17",
+            "03.04. extra source 26:47",
+            "03.05. tweaking source 11:34",
+            "03.06. add color mask 24:43",
+            "03.07. additional simulation 15:29",
+            "03.08. render core simulation 30:44",
+            "03.09. render dust simulation 32:04",
+            "03.10. shockwave simulation 25:08",
+            "03.11. shockwave improvement 11:56",
+            "03.12. shockwave render 11:56",
+            "03.13. final fixes 9:55",
+            "03.14. debris simulation 51:52",
+            "03.15. noise from rest 22:21",
+            "03.16. smoke solver sparse 24:12"
+          ]
+        },
+        {
+          number: "04",
+          title: "Fuel explosion",
+          meta: "8 videos · 3h 00m",
+          lessons: [
+            "04.01. legacy pyro solver 30:25",
+            "04.02. sparse pyro solver 25:42",
+            "04.03. sop pyro solver 17:09",
+            "04.04. fuel explosion 38:12",
+            "04.05. fuel explosion variations 17:04",
+            "04.06. multiple explosions 12:26",
+            "04.07. multiple wedge explosions 31:13",
+            "04.08. final renders 8:39"
+          ]
+        }
+      ],
     },
     {
       id: "vex-for-fx-artists",
