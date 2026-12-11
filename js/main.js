@@ -245,17 +245,7 @@ function renderFeedbackAndStats() {
       </div>
     `).join("");
   }
-}
 
-  if (statsContainer) {
-    statsContainer.innerHTML = SITE_DATA.stats.map(st => `
-      <div class="stat-box">
-        <div class="stat-number">${st.number}</div>
-        <div class="stat-label">${st.label}</div>
-        <div class="stat-sub">${st.sub}</div>
-      </div>
-    `).join("");
-  }
 }
 
 Назва уроку (`course`) виводиться в стилі `.author-role` одразу під ім'ям, тож візуально все ляже в поточну картку без додаткових стилів у CSS[cite: 23, 34]. Якщо захочеш — можеш підставити реальні відгуки і я одразу оформлю їх у масив для `data.js`.
