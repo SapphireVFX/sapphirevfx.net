@@ -247,17 +247,6 @@ function renderFeedbackAndStats() {
   }
 }
 
-  if (statsContainer) {
-    statsContainer.innerHTML = SITE_DATA.stats.map(st => `
-      <div class="stat-box">
-        <div class="stat-number">${st.number}</div>
-        <div class="stat-label">${st.label}</div>
-        <div class="stat-sub">${st.sub}</div>
-      </div>
-    `).join("");
-  }
-}
-
 function renderFAQs() {
   const faqContainer = document.getElementById("faq-list");
   if (!faqContainer) return;
