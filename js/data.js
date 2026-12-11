@@ -21,11 +21,14 @@ const SITE_DATA = {
       videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
       shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
       modules: [
-        "01. Ship Hull CAD Cleanup & Procedural Fracturing",
-        "02. Multi-Stage RBD Constraint Networks",
-        "03. Secondary Debris, Sparks & Fire Trails",
-        "04. FLIP Ocean Splash & Whitewater Integration",
-        "05. Solaris / Karma Lookdev & Nuke Final Comp"
+        "1.1. intro 13:37"
+        "1.2. the equations of fluids 21:09"
+        "1.3. simulation 11:16"
+        "1.4. volumes 42:52"
+        "1.5. custom solver 22:02"
+        "1.6. advection 14:26"
+        "1.7. collision 25:51"
+        "1.8. smoke solver 33:45"
       ]
     },
     {
