@@ -21,13 +21,10 @@ const SITE_DATA = {
       videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
       shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
       fullDesc: `
-        <p>This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.</p>
-        <p></p>
-        <p>Starting with the equation used to create simulations, and culminating in the use of complex solvers, all of this will help you gain a deep understanding of not only <strong>WHAT</strong> these parameters do, but also <strong>HOW</strong> they work. Exploring explosion simulations is the best way to grasp the essence of all processes. So, we will craft various types of explosions and master the use of all solvers in Pyro.</p>
-        <p></p>
-        <p><strong>This course is divided into four main parts:</strong></p>
-        <p></p>
-        <p><strong>Theoretical.</strong> We will consider the Navier-Stokes equation, according to which the simulation is calculated. We will also develop our own solver to gain a comprehensive understanding of the processes involved.</p>
+        <p style="margin-bottom:16px;">This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.</p>
+        <p style="margin-bottom:16px;">Starting with the equation used to create simulations, and culminating in the use of complex solvers, all of this will help you gain a deep understanding of not only <strong>WHAT</strong> these parameters do, but also <strong>HOW</strong> they work. Exploring explosion simulations is the best way to grasp the essence of all processes. So, we will craft various types of explosions and master the use of all solvers in Pyro.</p>
+        <p style="margin-bottom:16px;"><strong>This course is divided into four main parts:</strong></p>
+        <p style="margin-bottom:16px;"><strong>Theoretical.</strong> We will consider the Navier-Stokes equation, according to which the simulation is calculated. We will also develop our own solver to gain a comprehensive understanding of the processes involved.</p>
       `,
       chapters: [
         {
