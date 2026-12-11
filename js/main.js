@@ -290,6 +290,10 @@ function renderTutorialDetailPage() {
 
   document.title = `${tutorial.title} | SapphireVFX`;
 
+  const detailedDescription = tutorial.fullDesc && tutorial.fullDesc.trim()
+    ? tutorial.fullDesc
+    : `<p>${tutorial.shortDesc}</p>`;
+
   detailContainer.innerHTML = `
     <div class="promo-grid" style="align-items:start;">
       <div>
@@ -308,7 +312,9 @@ function renderTutorialDetailPage() {
         <div class="accent-line"></div>
         <span class="hero-kicker">${tutorial.software}</span>
         <h1 class="section-heading" style="font-size:38px;">${tutorial.title}</h1>
-        <p class="section-text">${tutorial.shortDesc}</p>
+        <div class="tutorial-full-desc" style="margin-bottom:24px; color:var(--text-secondary); line-height:1.7; font-size:15px;">
+          ${detailedDescription}
+        </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; padding:18px; background:#121214; border-radius:6px;">
           <div>
