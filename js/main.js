@@ -332,6 +332,20 @@ function renderTutorialDetailPage() {
     ? tutorial.fullDesc
     : `<p>${tutorial.shortDesc}</p>`;
 
+  const mainBuyText = (tutorial.buyText && tutorial.buyText.trim())
+    ? tutorial.buyText.trim()
+    : (tutorial.platform && tutorial.platform.toLowerCase().includes("patreon")
+        ? "UNLOCK ON PATREON"
+        : "GET TUTORIAL ACCESS");
+
+  const extraButtonsHTML = Array.isArray(tutorial.extraButtons)
+    ? tutorial.extraButtons
+        .filter(btn => btn && btn.url && btn.label)
+        .map(btn => `
+          <a href="${btn.url}" target="_blank" rel="noopener" class="btn-outline" style="width:100%;">${btn.label}</a>
+        `).join("")
+    : "";
+
   detailContainer.innerHTML = `
     <div class="promo-grid" style="align-items:start;">
       <div>
@@ -372,7 +386,8 @@ function renderTutorialDetailPage() {
         </div>
 
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <a href="${tutorial.buyLink}" target="_blank" rel="noopener" class="btn-primary" style="width:100%;">UNLOCK ON PATREON / GET ACCESS</a>
+          <a href="${tutorial.buyLink}" target="_blank" rel="noopener" class="btn-primary" style="width:100%;">${mainBuyText}</a>
+          ${extraButtonsHTML}
           <a href="tutorials.html" class="btn-outline" style="width:100%;">BACK TO ALL TUTORIALS</a>
         </div>
       </div>
