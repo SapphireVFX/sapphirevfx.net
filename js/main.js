@@ -130,7 +130,6 @@ function initCarousel() {
   const nextBtn = document.getElementById("carousel-next");
   if (!track) return;
 
-  // Duplicate items slightly for smooth endless wrapping
   const items = SITE_DATA.tutorials;
   track.innerHTML = items.map(item => `
     <a href="tutorial-detail.html?id=${item.id}" class="tutorial-card">
@@ -332,6 +331,33 @@ function renderTutorialDetailPage() {
     ? tutorial.fullDesc
     : `<p>${tutorial.shortDesc}</p>`;
 
+  const previewUrl = (tutorial.videoPreview || "").trim();
+  const isDirectVideo = /\.(mp4|mov|webm|ogg)(\?|#|$)/i.test(previewUrl);
+
+  const mediaHTML = isDirectVideo
+    ? `
+      <video
+        src="${previewUrl}"
+        ${tutorial.poster ? `poster="${tutorial.poster}"` : ""}
+        controls
+        preload="metadata"
+        playsinline
+        style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000;"
+      ></video>
+    `
+    : `
+      <iframe
+        width="100%"
+        height="100%"
+        src="${previewUrl}"
+        title="${tutorial.title}"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        style="position:absolute; inset:0; width:100%; height:100%;"
+      ></iframe>
+    `;
+
   const mainBuyText = (tutorial.buyText && tutorial.buyText.trim())
     ? tutorial.buyText.trim()
     : (tutorial.platform && tutorial.platform.toLowerCase().includes("patreon")
@@ -347,10 +373,14 @@ function renderTutorialDetailPage() {
     : "";
 
   detailContainer.innerHTML = `
+    <style>
+      .tutorial-full-desc p { margin-bottom: 16px; }
+      .tutorial-full-desc p:last-child { margin-bottom: 0; }
+    </style>
     <div class="promo-grid" style="align-items:start;">
       <div>
         <div class="promo-media" style="margin-bottom:24px;">
-          <iframe width="100%" height="100%" src="${tutorial.videoPreview}" title="${tutorial.title}" frameborder="0" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          ${mediaHTML}
         </div>
         <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:28px; border-radius:6px;">
           <h3 style="font-size:24px; margin-bottom:18px; color:var(--accent-orange);">CURRICULUM & MODULES</h3>
