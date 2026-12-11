@@ -208,19 +208,32 @@ function renderFeedbackAndStats() {
   const statsContainer = document.getElementById("stats-grid");
 
   if (feedbackContainer) {
-    feedbackContainer.innerHTML = SITE_DATA.feedback.map(fb => `
-      <div class="feedback-card">
-        <p class="feedback-quote">"${fb.quote}"</p>
-        <div class="feedback-author">
-          <img src="${fb.avatar}" alt="${fb.name}" class="feedback-avatar">
-          <div>
+    feedbackContainer.innerHTML = SITE_DATA.feedback.map(fb => {
+      const courseTitle = fb.course || fb.lesson || "";
+      return `
+        <div class="feedback-card">
+          <p class="feedback-quote">"${fb.quote}"</p>
+          <div style="margin-top:16px;">
             <div class="author-name">${fb.name}</div>
-            <div class="author-role">${fb.role}</div>
+            ${courseTitle ? `<div class="author-role">${courseTitle}</div>` : ""}
           </div>
         </div>
+      `;
+    }).join("");
+  }
+
+  if (statsContainer) {
+    statsContainer.innerHTML = SITE_DATA.stats.map(st => `
+      <div class="stat-box">
+        <div class="stat-number">${st.number}</div>
+        <div class="stat-label">${st.label}</div>
+        <div class="stat-sub">${st.sub}</div>
       </div>
     `).join("");
   }
+}
+
+Назва уроку (`course`) виводиться в стилі `.author-role` одразу під ім'ям, тож візуально все ляже в поточну картку без додаткових стилів у CSS[cite: 23, 34]. Якщо захочеш — можеш підставити реальні відгуки і я одразу оформлю їх у масив для `data.js`.
 
   if (statsContainer) {
     statsContainer.innerHTML = SITE_DATA.stats.map(st => `
