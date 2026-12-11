@@ -130,6 +130,7 @@ function initCarousel() {
   const nextBtn = document.getElementById("carousel-next");
   if (!track) return;
 
+  // Duplicate items slightly for smooth endless wrapping
   const items = SITE_DATA.tutorials;
   track.innerHTML = items.map(item => `
     <a href="tutorial-detail.html?id=${item.id}" class="tutorial-card">
@@ -279,19 +280,6 @@ function renderCatalogPage() {
   `).join("");
 }
 
-function toEmbedUrl(url) {
-  if (!url) return "";
-  if (url.includes("/embed/")) return url;
-
-  const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
-  if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
-
-  const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
-  if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
-
-  return url;
-}
-
 function renderTutorialDetailPage() {
   const detailContainer = document.getElementById("tutorial-detail-container");
   if (!detailContainer) return;
@@ -302,7 +290,6 @@ function renderTutorialDetailPage() {
 
   document.title = `${tutorial.title} | SapphireVFX`;
 
-  const embedUrl = toEmbedUrl(tutorial.videoPreview);
   const detailedDescription = tutorial.fullDesc && tutorial.fullDesc.trim()
     ? tutorial.fullDesc
     : `<p>${tutorial.shortDesc}</p>`;
@@ -311,7 +298,7 @@ function renderTutorialDetailPage() {
     <div class="promo-grid" style="align-items:start;">
       <div>
         <div class="promo-media" style="margin-bottom:24px;">
-          <iframe width="100%" height="100%" src="${embedUrl}" title="${tutorial.title}" frameborder="0" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          <iframe width="100%" height="100%" src="${tutorial.videoPreview}" title="${tutorial.title}" frameborder="0" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
         </div>
         <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:28px; border-radius:6px;">
           <h3 style="font-size:24px; margin-bottom:16px; color:var(--accent-orange);">CURRICULUM & MODULES</h3>
@@ -356,17 +343,4 @@ function renderTutorialDetailPage() {
     </div>
   `;
 }
-```[cite: 20, 21]
-
-### Як тепер заповнити повний опис у `js/data.js`
-У кожному об'єкті масиву `tutorials` додай поле `fullDesc` (з використанням зворотних лапок `` ` ``):
-
-```javascript
-fullDesc: `
-  <p>First paragraph of the detailed breakdown...</p>
-  <p>Second paragraph covering solvers, lookdev, or compositing...</p>
-  <p><strong>Included:</strong> .HIP files, setups, and renders.</p>
-`,
-```[cite: 20, 21]
-
-Якщо хочеш, можеш скинути свій текст опису для `pyro_in_depth` — оформлю його одразу готовим блоком `fullDesc` під `js/data.js`.
+```[cite: 20, 21, 23]
