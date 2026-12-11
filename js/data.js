@@ -73,6 +73,44 @@ const SITE_DATA = {
             "02.19. dust and debris 36:50",
             "02.20. use blur mask 21:54"
           ]
+        },
+        {
+          number: "03",
+          title: "Big explosion",
+          meta: "16 videos · 6h 31m",
+          lessons: [
+            "03.01. explosion source 31:58",
+            "03.02. dop setup 33:33",
+            "03.03. microsolvers 27:17",
+            "03.04. extra source 26:47",
+            "03.05. tweaking source 11:34",
+            "03.06. add color mask 24:43",
+            "03.07. additional simulation 15:29",
+            "03.08. render core simulation 30:44",
+            "03.09. render dust simulation 32:04",
+            "03.10. shockwave simulation 25:08",
+            "03.11. shockwave improvement 11:56",
+            "03.12. shockwave render 11:56",
+            "03.13. final fixes 9:55",
+            "03.14. debris simulation 51:52",
+            "03.15. noise from rest 22:21",
+            "03.16. smoke solver sparse 24:12"
+          ]
+        },
+        {
+          number: "04",
+          title: "Fuel explosion",
+          meta: "8 videos · 3h 00m",
+          lessons: [
+            "04.01. legacy pyro solver 30:25",
+            "04.02. sparse pyro solver 25:42",
+            "04.03. sop pyro solver 17:09",
+            "04.04. fuel explosion 38:12",
+            "04.05. fuel explosion variations 17:04",
+            "04.06. multiple explosions 12:26",
+            "04.07. multiple wedge explosions 31:13",
+            "04.08. final renders 8:39"
+          ]
         }
       ],
     },
