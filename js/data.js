@@ -25,16 +25,33 @@ const SITE_DATA = {
         <p>We start from the mathematical foundations—advection, body forces, divergence, and pressure projection—and progress step by step to complex, multi-layered explosion setups, micro-solvers, custom velocity fields, and Solaris / Karma look development.</p>
         <p><strong>What is included:</strong> Complete commented .HIP project files, custom VEX setups, caches, and full HD breakdowns.</p>
       `,
-      modules: [
-        "1.1. intro 13:37",
-        "1.2. the equations of fluids 21:09",
-        "1.3. simulation 11:16",
-        "1.4. volumes 42:52",
-        "1.5. custom solver 22:02",
-        "1.6. advection 14:26",
-        "1.7. collision 25:51",
-        "1.8. smoke solver 33:45"
-      ]
+      chapters: [
+        {
+          number: "01",
+          title: "Solver theory",
+          meta: "8 videos · 3h 4m",
+          lessons: [
+            "1.1. intro 13:37",
+            "1.2. the equations of fluids 21:09",
+            "1.3. simulation 11:16",
+            "1.4. volumes 42:52",
+            "1.5. custom solver 22:02",
+            "1.6. advection 14:26",
+            "1.7. collision 25:51",
+            "1.8. smoke solver 33:45"
+          ]
+        },
+        {
+          number: "02",
+          title: "Ground explosion",
+          meta: "20 videos · 6h 51m",
+          lessons: [
+            "02.01. use pyro burst source 22:04",
+            "02.02. pop source 34:11",
+            "02.03. jitter points 5:06"
+          ]
+        }
+      ],
     },
     {
       id: "pyro-missile-explosion",
