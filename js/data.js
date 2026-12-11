@@ -25,6 +25,11 @@ const SITE_DATA = {
         <p style="margin-bottom:16px;">Starting with the equation used to create simulations, and culminating in the use of complex solvers, all of this will help you gain a deep understanding of not only <strong>WHAT</strong> these parameters do, but also <strong>HOW</strong> they work. Exploring explosion simulations is the best way to grasp the essence of all processes. So, we will craft various types of explosions and master the use of all solvers in Pyro.</p>
         <p style="margin-bottom:16px;"><strong>This course is divided into four main parts:</strong></p>
         <p style="margin-bottom:16px;"><strong>Theoretical.</strong> We will consider the Navier-Stokes equation, according to which the simulation is calculated. We will also develop our own solver to gain a comprehensive understanding of the processes involved.</p>
+        <p style="margin-bottom:16px;"><strong>Simulating a Ground Explosion.</strong> Leveraging the knowledge from the first section, we will simulate a ground explosion using the smoke solver. This section includes learning to work with divergence and vorticles.</p>
+        <p style="margin-bottom:16px;"><strong>Simulating a Bomb Explosion.</strong> A larger explosion with a combination of several elements and a custom source. In this example, we will learn to work with temperature and see what role it plays.</p>
+        <p style="margin-bottom:16px;"><strong>Fuel Explosion Simulation.</strong> This type of explosion requires the pyro solver. We will combine a relatively new tool with previously learned techniques to create cool simulations.</p>
+        <p style="margin-bottom:16px;">This lesson will be useful both for people who already work in Houdini, and for those who are just starting to understand Pyro. All information is presented in detail using theoretical and practical examples. In addition to creating simulations, we covered working with cache and final result visualization in Mantra.</p>
+        
       `,
       chapters: [
         {
