@@ -384,7 +384,7 @@ const SITE_DATA = {
             "13. Final comp 17:16"
           ]
         }
-      ],
+      ]
     },
     {
       id: "building-collapse-rbd",
