@@ -18,6 +18,12 @@ const SITE_DATA = {
       platform: "CGCircuit & Direct",
       buyLink: "https://www.cgcircuit.com/products/houdini-explosions-in-depth-pyro-simulations-techniques?ref=eabf60bc45",
       buyText: "GET ON CGCIRCUIT",
+      extraButtons: [
+        {
+          label: "UNLOCK ON PATREON",
+          url: "https://www.patreon.com/SapphireVFX"
+        }
+      ],
       poster: "images/pyro-in-depth.webp",
       videoPreview: "https://youtube.com/embed/zHZP3nSw69U",
       shortDesc: "This comprehensive Houdini tutorial will cover everything you need to know about Pyro, from basic to advanced explosion simulations, helping you understand all its components.",
