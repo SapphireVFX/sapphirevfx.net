@@ -40,12 +40,49 @@
   </section>
 
   <!-- 2. Teaser / Feature Promo Block (Screenshot 3) -->
-  <section class="section-pad">
-    <div class="container promo-grid">
-      <a href="https://youtu.be/CwAQBBwnIbY" target="_blank" rel="noopener" class="promo-media">
-        <img src="https://img.youtube.com/vi/gzVTsHXVCm8/maxresdefault.jpg" alt="SapphireVFX Breakdown Preview">
-        <div class="play-badge">&#9654;</div>
-      </a>
+<!-- 2. Teaser / Feature Promo Block -->
+<section class="section-pad">
+  <div class="container promo-grid">
+    <div class="promo-media" id="promo-video-box" style="position:relative; cursor:pointer; overflow:hidden;">
+      <img
+        src="https://img.youtube.com/vi/CwAQBBwnIbY/maxresdefault.jpg"
+        alt="SapphireVFX Breakdown Preview"
+        onerror="this.onerror=null; this.src='https://img.youtube.com/vi/CwAQBBwnIbY/hqdefault.jpg';"
+        style="width:100%; height:100%; object-fit:cover; display:block;"
+      >
+      <div class="play-badge">&#9654;</div>
+    </div>
+
+    <div>
+      <div class="accent-line"></div>
+      <h2 class="section-heading">CREATE FEATURE-FILM FX FROM SCRATCH.</h2>
+      <p class="section-text">
+        No black-box presets or surface-level tricks. Every tutorial breaks down the exact physics, solver architecture, and lookdev decisions used in real production pipelines—from initial SOP setup to final Nuke composite.
+      </p>
+      <a href="tutorials.html" class="btn-outline">BROWSE BREAKDOWNS</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const promoBox = document.getElementById("promo-video-box");
+    if (!promoBox) return;
+    promoBox.addEventListener("click", () => {
+      promoBox.style.cursor = "default";
+      promoBox.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/CwAQBBwnIbY?autoplay=1&rel=0"
+          title="SapphireVFX Showreel"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="position:absolute; inset:0; width:100%; height:100%;"
+        ></iframe>
+      `;
+    }, { once: true });
+  });
+</script>
 
       <div>
         <div class="accent-line"></div>
