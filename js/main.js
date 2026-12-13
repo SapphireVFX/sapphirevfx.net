@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   renderHeaderAndFooter();
+  initSupportModal();
   initCarousel();
   renderFeedbackAndStats();
   renderFAQs();
@@ -109,7 +110,7 @@ function renderHeaderAndFooter() {
               <h4 class="footer-heading">DIRECT SUPPORT</h4>
               <ul class="footer-links">
                 <li><a href="mailto:support@sapphirevfx.net">support@sapphirevfx.net</a></li>
-                <li><a href="${SITE_DATA.links.patreon}" target="_blank" rel="noopener">Request Custom Breakdown</a></li>
+                <li><a href="#" id="open-support-modal">Submit a Request</a></li>
               </ul>
             </div>
           </div>
@@ -120,6 +121,107 @@ function renderHeaderAndFooter() {
         </div>
       </footer>
     `;
+  }
+}
+
+function initSupportModal() {
+  if (document.getElementById("support-modal")) return;
+
+  const modal = document.createElement("div");
+  modal.id = "support-modal";
+  modal.style.cssText = [
+    "display:none; position:fixed; inset:0; z-index:9999;",
+    "background:rgba(0,0,0,0.75); align-items:center; justify-content:center; padding:16px;"
+  ].join("");
+
+  modal.innerHTML = `
+    <div style="width:100%; max-width:460px; background:var(--bg-card, #141418); border:1px solid var(--border-color, #2b2b33); border-radius:8px; padding:28px; position:relative; box-sizing:border-box;">
+      <button type="button" id="close-support-modal" aria-label="Close" style="position:absolute; top:12px; right:14px; background:none; border:none; color:#aaa; font-size:24px; line-height:1; cursor:pointer;">&times;</button>
+      <h3 style="margin:0 0 8px; color:#fff; font-size:22px;">Submit a Request</h3>
+      <p style="margin:0 0 20px; color:var(--text-secondary, #b5b5c2); font-size:14px;">Your message will be sent directly to support@sapphirevfx.net</p>
+      <form id="support-request-form" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label for="req-name" style="display:block; margin-bottom:6px; font-size:13px; color:#ddd;">Name</label>
+          <input id="req-name" name="name" type="text" required placeholder="Your name" style="width:100%; padding:10px 12px; border-radius:6px; border:1px solid var(--border-color, #2b2b33); background:#0d0d10; color:#fff; box-sizing:border-box;">
+        </div>
+        <div>
+          <label for="req-email" style="display:block; margin-bottom:6px; font-size:13px; color:#ddd;">Email for Reply</label>
+          <input id="req-email" name="email" type="email" required placeholder="you@example.com" style="width:100%; padding:10px 12px; border-radius:6px; border:1px solid var(--border-color, #2b2b33); background:#0d0d10; color:#fff; box-sizing:border-box;">
+        </div>
+        <div>
+          <label for="req-message" style="display:block; margin-bottom:6px; font-size:13px; color:#ddd;">Message</label>
+          <textarea id="req-message" name="message" rows="4" required placeholder="Describe your question or custom breakdown request..." style="width:100%; padding:10px 12px; border-radius:6px; border:1px solid var(--border-color, #2b2b33); background:#0d0d10; color:#fff; resize:vertical; box-sizing:border-box;"></textarea>
+        </div>
+        <button type="submit" id="support-submit-btn" class="btn-primary" style="width:100%; cursor:pointer;">Send Request</button>
+        <div id="support-form-status" style="font-size:14px; min-height:20px;"></div>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const openBtn = document.getElementById("open-support-modal");
+  const closeBtn = document.getElementById("close-support-modal");
+  const form = document.getElementById("support-request-form");
+  const statusEl = document.getElementById("support-form-status");
+  const submitBtn = document.getElementById("support-submit-btn");
+
+  function openModal(e) {
+    if (e) e.preventDefault();
+    statusEl.textContent = "";
+    statusEl.style.color = "";
+    modal.style.display = "flex";
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+  }
+
+  if (openBtn) openBtn.addEventListener("click", openModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusEl.textContent = "";
+
+      const payload = {
+        name: document.getElementById("req-name").value.trim(),
+        email: document.getElementById("req-email").value.trim(),
+        message: document.getElementById("req-message").value.trim(),
+        _subject: "New Request from SapphireVFX Website"
+      };
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/support@sapphirevfx.net", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "Your request has been sent. Thank you!";
+          form.reset();
+        } else {
+          throw new Error("Send failed");
+        }
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Failed to send via form. Please email support@sapphirevfx.net directly.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Request";
+      }
+    });
   }
 }
 
