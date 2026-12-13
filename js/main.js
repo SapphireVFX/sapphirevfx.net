@@ -198,7 +198,7 @@ function initSupportModal() {
       };
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/support@sapphirevfx.net", {
+        const res = await fetch("https://formsubmit.co/ajax/b2fc20660c5b7ecf1f64ee76e068e232", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
