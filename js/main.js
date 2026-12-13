@@ -416,7 +416,13 @@ function renderTutorialDetailPage() {
 
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
-  const tutorial = SITE_DATA.tutorials.find(t => t.id === id) || SITE_DATA.tutorials[0];
+  const type = params.get("type");
+
+  const sourceList = type === "training" && Array.isArray(SITE_DATA.trainings)
+    ? SITE_DATA.trainings
+    : SITE_DATA.tutorials;
+
+  const tutorial = sourceList.find(t => t.id === id) || sourceList[0];
 
   document.title = `${tutorial.title} | SapphireVFX`;
 
