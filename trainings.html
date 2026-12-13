@@ -24,10 +24,17 @@
 
   <section class="section-pad">
     <div class="container promo-grid">
-      <div class="promo-media">
-        
-        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" alt="Flagship Course">
-        
+      <div class="promo-media" style="position:relative; overflow:hidden;">
+        <iframe
+          width="100%"
+          height="100%"
+          src="https://www.youtube.com/embed/gzVTsHXVCm8?rel=0"
+          title="Large-Scale Destruction & Pyro Mastery"
+          frameborder="0"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="position:absolute; inset:0; width:100%; height:100%;"
+        ></iframe>
       </div>
       <div>
         <div class="accent-line"></div>
@@ -36,7 +43,7 @@
         <p class="section-text">
           Build a complete hero destruction sequence step-by-step. Includes structured RBD fracturing, secondary debris, high-resolution Pyro explosions, and ACES compositing in Nuke.
         </p>
-        <a href="tutorial-detail.html?id=ship-destruction-houdini" class="btn-outline">VIEW SYLLABUS</a>
+        <a href="tutorial-detail.html?type=training&id=large-scale-destruction-pyro" class="btn-outline">VIEW SYLLABUS</a>
       </div>
     </div>
   </section>
@@ -46,3 +53,5 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+
+Якщо хочеш, щоб на сторінці `trainings.html` ще й автоматично рендерився список усіх тренінгів з `SITE_DATA.trainings` (якщо додаси їх кілька) — скажи, додамо контейнер і рендер.
