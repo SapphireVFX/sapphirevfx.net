@@ -413,7 +413,34 @@ const SITE_DATA = {
       ]
     }
   ],
-
+trainings: [
+  {
+    id: "ship-destruction-houdini",
+    title: "Houdini training: Ship destruction.",
+    platform: "Patreon",
+    software: "Houdini • Pyro • RBD",
+    duration: "6 weeks training",
+    level: "Intermediate / Advanced",
+    price: "Patreon subscription",
+    poster: "https://img.youtube.com/vi/gzVTsHXVCm8/hqdefault.jpg",
+    videoPreview: "https://www.youtube.com/embed/gzVTsHXVCm8",
+    buyLink: "https://www.patreon.com/SapphireVFX",
+    buyText: "GET ACCESS ON PATREON",
+    shortDesc: "Build a complete hero destruction sequence step-by-step.",
+    fullDesc: `<p>Build a complete hero destruction sequence step-by-step. Includes structured RBD fracturing, secondary debris, high-resolution Pyro explosions, and ACES compositing in Nuke.</p>`,
+    chapters: [
+      {
+        number: "01",
+        title: "Fracturing & RBD Setup",
+        meta: "Module 01",
+        lessons: [
+          "01. Asset prep and constraints",
+          "02. Primary and secondary destruction"
+        ]
+      }
+    ]
+  }
+],
   // Відгуки студентів (заміниш на свої реальні з CGCircuit / Udemy / Patreon)
   feedback: [
     {
