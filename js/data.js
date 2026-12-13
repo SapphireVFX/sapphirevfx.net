@@ -427,18 +427,100 @@ trainings: [
     buyLink: "https://www.patreon.com/SapphireVFX",
     buyText: "GET ACCESS ON PATREON",
     shortDesc: "Build a complete hero destruction sequence step-by-step.",
-    fullDesc: `<p>Build a complete hero destruction sequence step-by-step. Includes structured RBD fracturing, secondary debris, high-resolution Pyro explosions, and ACES compositing in Nuke.</p>`,
+    fullDesc: `
+      <p>In this 6-week training, we build a single large-scale hero sequence from the ground up, combining destruction, Pyro explosions, secondary elements, and fluid simulations in Houdini.</p>
+      <p>Designed for artists who already know Houdini fundamentals, the course breaks down the full production workflow—from asset preparation and constraint setups to simulation optimization, custom shaders, and multi-pass rendering.</p>
+      <p>You will work through RBD fracturing, guided destruction, Sparse Pyro fire and smoke, secondary debris and sparks, and FLIP water interactions with whitewater, learning how to structure fast, clean setups for real production deadlines.</p>
+    
+      <h4 style="color:var(--accent-orange); margin:20px 0 10px; font-size:16px; text-transform:uppercase;">In this training you will learn:</h4>
+      <ul style="list-style:disc; padding-left:20px; display:flex; flex-direction:column; gap:6px; color:var(--text-secondary);">
+        <li>Prepare geometry for destruction</li>
+        <li>Fracture assets for different types of destruction</li>
+        <li>Build and manage RBD constraint networks</li>
+        <li>Control RBD simulations and structural deformation</li>
+        <li>Package and customize reusable assets</li>
+        <li>Simulate explosions, fire, smoke, and sparks</li>
+        <li>Create custom shaders for volumes, surfaces, and whitewater</li>
+        <li>Integrate water surfaces and FLIP simulations</li>
+        <li>Set up lookdev, lighting, and AOV passes</li>
+      </ul>
+    `
     chapters: [
-      {
-        number: "01",
-        title: "Fracturing & RBD Setup",
-        meta: "Module 01",
-        lessons: [
-          "01. Asset prep and constraints",
-          "02. Primary and secondary destruction"
-        ]
-      }
+  {
+    number: "01",
+    title: "Week 1: Project Preparation",
+    meta: "6 lessons",
+    lessons: [
+      "01. Importing and inspecting the hero model",
+      "02. Creating primitive and selection groups",
+      "03. Setting up base animation and timings",
+      "04. Planning explosion timing and beats",
+      "05. Preparing geometry for fracturing",
+      "06. Setting up the initial water surface geometry"
     ]
+  },
+  {
+    number: "02",
+    title: "Week 2: Creating Fragments & Constraints",
+    meta: "7 lessons",
+    lessons: [
+      "01. Group distribution and masking",
+      "02. Clustering pieces for controlled breakage",
+      "03. Fracture patterns and break styles",
+      "04. Working with RBD Material Fracture",
+      "05. Adding edge and surface detail",
+      "06. Secondary fracturing pass",
+      "07. Constraint network setup"
+    ]
+  },
+  {
+    number: "03",
+    title: "Week 3: Destruction Dynamics",
+    meta: "5 lessons",
+    lessons: [
+      "01. Optimizing destruction geometry for simulation",
+      "02. Using guide geometry and forces",
+      "03. Tuning the RBD simulation",
+      "04. Metal bending and structural deformation",
+      "05. Cache optimization and disk management"
+    ]
+  },
+  {
+    number: "04",
+    title: "Week 4: Explosion & Sparse Pyro",
+    meta: "5 lessons",
+    lessons: [
+      "01. Tuning the Pyro emission source",
+      "02. Simulating with Sparse Pyro",
+      "03. Shaping velocity and temperature fields",
+      "04. Caching volume sequences",
+      "05. Building the Pyro fire and smoke shader"
+    ]
+  },
+  {
+    number: "05",
+    title: "Week 5: Secondary Elements",
+    meta: "4 lessons",
+    lessons: [
+      "01. Emitting fire and smoke from flying debris",
+      "02. Generating secondary debris fragments",
+      "03. Simulating sparks and embers",
+      "04. Optimizing secondary sims and caches"
+    ]
+  },
+  {
+    number: "06",
+    title: "Week 6: FLIP Water Surface & Lookdev",
+    meta: "5 lessons",
+    lessons: [
+      "01. Setting up collision geometry for water interaction",
+      "02. Creating the shockwave / blast wave interaction",
+      "03. Simulating splashes and foam",
+      "04. Shading whitewater and spray",
+      "05. Final lookdev polish and revisions"
+    ]
+  }
+]
   }
 ],
   // Відгуки студентів (заміниш на свої реальні з CGCircuit / Udemy / Patreon)
