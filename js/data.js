@@ -444,7 +444,7 @@ trainings: [
         <li>Integrate water surfaces and FLIP simulations</li>
         <li>Set up lookdev, lighting, and AOV passes</li>
       </ul>
-    `
+    `,
     chapters: [
   {
     number: "01",
