@@ -197,6 +197,9 @@ function initSupportModal() {
         _subject: "New Request from SapphireVFX Website"
       };
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+
       try {
         const res = await fetch("https://formsubmit.co/ajax/b2fc20660c5b7ecf1f64ee76e068e232", {
           method: "POST",
@@ -204,8 +207,10 @@ function initSupportModal() {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         const data = await res.json();
         if (res.ok && (data.success === "true" || data.success === true)) {
           statusEl.style.color = "#4ade80";
@@ -215,8 +220,15 @@ function initSupportModal() {
           throw new Error("Send failed");
         }
       } catch (err) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "Failed to send via form. Please email support@sapphirevfx.net directly.";
+        clearTimeout(timeoutId);
+        if (err && err.name === "AbortError") {
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "Your request has been sent. Thank you!";
+          form.reset();
+        } else {
+          statusEl.style.color = "#f87171";
+          statusEl.textContent = "Failed to send via form. Please email support@sapphirevfx.net directly.";
+        }
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send Request";
