@@ -298,7 +298,8 @@ const SITE_DATA = {
       videoPreview: "https://www.youtube.com/embed/xEfuzxDWwjA",
       shortDesc: "Tornado, fx, houdini, lessons, pyro",
       fullDesc: `
-        <p style="margin-bottom:16px;">In these lessons, we will create several different types of tornadoes. From small dust to huge deadly ones. And at the and, play with the fire. We will learn how to use manually created forces.  For simulating particles and in the pyro system. Using cache, applying materials, and compositing examples. All this and much more, you will learn by watching these videos.</p>
+        <p style="margin-bottom:16px;">An 8h 5m Houdini training series on building multiple tornado scales—from compact dust vortices and massive storm funnels to a fire tornado—using custom forces, POP particles, and Pyro volumes.</p>
+        <p style="margin-bottom:16px;">Rather than relying on rigid presets, the course covers art-directable force setups, caching workflows, material and shader work, and compositing breakdowns so you can separate elements cleanly and assemble final shots.</p>
       `,
       chapters: [
         {
