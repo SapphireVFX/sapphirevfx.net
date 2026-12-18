@@ -210,9 +210,12 @@ const SITE_DATA = {
       videoPreview: "https://www.youtube.com/embed/xo8odfiJHSA",
       shortDesc: "Houdini, FLIP simulation, splash, foam, ocean",
       fullDesc: `
-        <p style="margin-bottom:16px;">In this series of tutorials, we will look at creating splashes and foam from a floating ship. Simulation, on the one hand, is rather banal. But it has a number of features. Much depends on the type of ship, the height of the waves, or simply on the director's vision - "I want a lot of foam and spray flying in all directions." Even in the same film, in neighboring scenes, you can see that the foam is different in its appearance - it all depends on the angle and distance of the camera, the composition of the picture. That is why it is important to know not only the process of creating foam, but also to control it as we / client need.</p>
-        <p style="margin-bottom:16px;">In addition, flip simulation itself is quite a resource-intensive process, especially if we are talking about a large distance of movement. Therefore, optimization will also be a significant part of these videos.</p>
-        <p style="margin-bottom:16px;">And, of course, we will not bypass the new features of Houdini version 19.5 - new possibilities for creating and configuring a container, collisions, camera optimization, upresing already finished simulation, Kelvin wakes and much more will be studied in these lessons.</p>
+        <p style="margin-bottom:16px;">A practical Houdini training series focused on realistic ship wakes, spray, and foam—not just raw simulation, but art-directable control for film and commercial shots.</p>
+        <p style="margin-bottom:16px;">Even within the same production, foam behavior changes drastically depending on hull geometry, wave height, camera distance, and framing. This course shows how to shape and direct those interactions cleanly while keeping long-distance FLIP simulations manageable.</p>
+        <p style="margin-bottom:16px;"><strong>What you'll cover:</strong></p>
+        <p style="margin-bottom:16px;"><strong>Art-Directable Foam & Spray:</strong> tuning secondary elements to match camera angles and director notes</p>
+        <p style="margin-bottom:16px;"><strong>Long-Distance FLIP Optimization:</strong> practical caching, container setup, collisions, and camera-aware workflows</p>
+        <p style="margin-bottom:16px;"><strong>Houdini 19.5 Pipeline Tools:</strong> up-resing completed simulations, Kelvin wakes, and modern setup improvements</p>
       `,
       chapters: [
         {
