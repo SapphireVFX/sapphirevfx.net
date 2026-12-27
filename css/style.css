@@ -964,3 +964,20 @@ a {
   flex-wrap: wrap;
   gap: 14px;
 }
+
+/* Відступ між серіями уроків */
+.series-showcase + .series-showcase {
+  margin-top: 72px;
+  padding-top: 72px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Шахматний порядок для десктопу: текст зліва, картинка справа */
+@media (min-width: 861px) {
+  .series-showcase--reverse > :first-child {
+    order: 2;
+  }
+  .series-showcase--reverse > :last-child {
+    order: 1;
+  }
+}
