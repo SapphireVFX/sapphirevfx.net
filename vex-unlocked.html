@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEX Unlocked: From Code to VOPs — SapphireVFX</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .vex-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .vex-stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e4e4e7;
+    }
+    .vex-stat-pill span {
+      color: var(--accent-orange);
+    }
+    .season-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .season-header {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      padding: 24px;
+      background: #141417;
+      border-bottom: 1px solid var(--border-color);
+      align-items: center;
+    }
+    .season-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #0b0b0c;
+    }
+    .season-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .season-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .season-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+    }
+    .season-title {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .season-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .episode-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto auto;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 24px;
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.2s ease;
+    }
+    .episode-row:last-child {
+      border-bottom: none;
+    }
+    .episode-row:hover {
+      background: var(--bg-card-hover);
+    }
+    .ep-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .ep-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #f4f4f5;
+    }
+    .ep-badge {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ep-badge.free {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+    .ep-badge.patreon {
+      background: rgba(242, 92, 25, 0.14);
+      color: var(--accent-orange);
+      border: 1px solid rgba(242, 92, 25, 0.45);
+    }
+    .ep-status {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .ep-status.patreon-link {
+      color: #ffffff;
+      border-color: rgba(242, 92, 25, 0.55);
+      transition: background 0.2s ease;
+    }
+    .ep-status.patreon-link:hover {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+    @media (max-width: 860px) {
+      .season-header {
+        grid-template-columns: 1fr;
+      }
+      .episode-row {
+        grid-template-columns: 42px 1fr;
+        gap: 8px 12px;
+      }
+      .ep-badge, .ep-status {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="accent-line"></div>
+      <span class="hero-kicker">HOUDINI SERIES • VEX + VOP</span>
+      <h1 class="hero-title">VEX UNLOCKED: FROM CODE TO VOPs</h1>
+      <p class="hero-desc">
+        A structured 60-episode Houdini guide taking you from basic attributes and wrangles to procedural motion FX, Volumes/Pyro, FLIP fluids, and RBD studio tricks—with VOP visual node equivalents along the way. Video lessons are coming soon!
+      </p>
+      <div class="hero-actions">
+        <a href="#seasons" class="btn-primary">BROWSE 60 EPISODES</a>
+        <a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="btn-outline">GET .HIP FILES ON PATREON</a>
+      </div>
+      <div class="vex-stats-bar">
+        <div class="vex-stat-pill"><span>6</span> SEASONS</div>
+        <div class="vex-stat-pill"><span>60</span> EPISODES</div>
+        <div class="vex-stat-pill"><span>32</span> FREE ON YOUTUBE</div>
+        <div class="vex-stat-pill"><span>28</span> PATREON EXCLUSIVES + ALL .HIP FILES</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seasons & Episodes -->
+  <section class="section-pad" id="seasons">
+    <div class="container">
+
+      <!-- Season 1 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="assets/img/vex-season1.jpg" alt="Season 1: VEX Foundations">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 01 • 10 EPISODES • ALL FREE</span>
+            <h2 class="season-title">VEX FOUNDATIONS</h2>
+            <p class="season-desc">Learn to think in attributes, remove the fear of syntax, and build your first procedural setups using Point Wrangles and interactive UI parameters.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">What is VEX &amp; Your First Wrangle</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Reading &amp; Writing Attributes</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Creating Interactive UI Parameters</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Conditions &amp; Logic</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Randomness &amp; Noise</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Fitting &amp; Remapping Values</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Basic Math for VFX</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Groups in VEX</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Time &amp; Frame</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Procedural Breathing Sphere</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+        </div>
+      </div>
+
+      <!-- Season 2 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="assets/img/vex-season2.jpg" alt="Season 2: Intermediate VEX">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 02 • 10 EPISODES • ALL FREE</span>
+            <h2 class="season-title">INTERMEDIATE VEX</h2>
+            <p class="season-desc">Master 3D space: vectors, dot/cross products, creating and cleaning geometry, neighbor searches, raycasting, and loops.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Vectors &amp; Normalization</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Dot Product — Your Best Friend in FX</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Cross Product &amp; Custom Orthonormal Basis</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Creating Geometry from Scratch</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Deleting &amp; Cleaning Geometry</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Finding Neighbors: nearpoints &amp; pcfind</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Raycasting in VEX: xyzdist &amp; intersect</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Sampling Attributes: primuv &amp; sample_direction_uniform</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Loops in VEX (for &amp; foreach)</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Surface-Flying Emitter</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+        </div>
+      </div>
+
+      <!-- Season 3 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="assets/img/vex-season3.jpg" alt="Season 3: Procedural FX & Motion Design">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 03 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">PROCEDURAL FX &amp; MOTION DESIGN</h2>
+            <p class="season-desc">Eye-catching procedural tricks without heavy simulations: waves, plexus lines, quaternions, infectious growth, culling, and sci-fi shields.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Motion Graphics: Wave Propagator</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Connecting the Dots (Plexus Effect)</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Point Advection Along Curves</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Custom Orient &amp; Quaternion Rotations</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Procedural Growth (Infectious Spread)</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Differential Growth / Wrinkles</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Ray-traced Shadows / Visibility Mask</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Camera Frustum Culling &amp; LOD</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Procedural Shatter Lines / Cracks</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Sci-Fi Energy Shield / Scan Effect</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+      <!-- Season 4 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="assets/img/vex-season4.jpg" alt="Season 4: VEX for Volumes & Pyro">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 04 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">VEX FOR VOLUMES &amp; PYRO</h2>
+            <p class="season-desc">Control voxels directly with Volume Wrangle: custom SDF shapes, density shaping, velocity fields, erosion, advection, and a procedural tornado.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Volume Wrangle Basics</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Creating Custom Shapes in Volumes</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Remapping &amp; Shaping Density</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Sampling Volumes from Points (volumesample &amp; volumegradient)</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Custom Velocity Fields (Vortex &amp; Curl)</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Masking Simulation Forces</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Erosion &amp; Sharpening with volumegradient</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Advection Basics in VEX</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Fuel &amp; Temperature Control</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Directional Tornado / Vortex Field</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+        </div>
+      </div>
+
+      <!-- Season 5 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="assets/img/vex-season5.jpg" alt="Season 5: VEX for FLIP & Fluid FX">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 05 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">VEX FOR FLIP &amp; FLUID FX</h2>
+            <p class="season-desc">Production fluid workflows: custom foam masks, speed clamping, particle optimization, viscosity control, SDF push, and ship splash wakes.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Reading FLIP Attributes</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Custom Whitewater / Foam Masks</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Speed Clamping &amp; Anti-Explosion</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Killing Unwanted Particles</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Art-Directing Splashes with Velocity</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Viscosity &amp; Temperature Control</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Using SDF to Push Particles Away</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Surface Tension &amp; Clumping</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Custom Emission Timing &amp; Velocity Inheritance</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Procedural Wake / Ship Splash Mask</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+      <!-- Season 6 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="assets/img/vex-season6.jpg" alt="Season 6: VEX for RBD, Matrices & Studio Tricks">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 06 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">VEX FOR RBD, MATRICES &amp; STUDIO TRICKS</h2>
+            <p class="season-desc">Senior-level production tools: matrix math, dynamic RBD constraints, arrays, strings, SOP Solvers, optimization, and reusable .h headers.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Matrix Math Demystified (matrix3, matrix)</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Custom RBD Constraints in VEX</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Custom Glue Strength</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Deforming Hi-Res Geo with pointdeform Logic</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Reading &amp; Writing Arrays</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Strings &amp; Dynamic File Paths</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">VEX in SOP Solver (Stateful FX)</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Optimizing VEX Code</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Reusing Code: include &amp; Custom .h Headers</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Procedural Debris Emitter from RBD</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
