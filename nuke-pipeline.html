@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuke Pipeline Unlocked: init.py, menu.py &amp; Automation | SapphireVFX</title>
+  <meta name="description" content="A 4-season, 40-episode Foundry Nuke course covering .nuke setup, gizmo installation, custom menus, hotkeys, callbacks, and production pipeline automation.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80'%3E%3Cpath d='M32 2C32 2 48 18 46 34C45 41 40 44 40 44C40 44 54 40 54 56C54 69 43 78 30 78C17 78 8 68 8 54C8 39 20 29 22 18C23 12 20 7 20 7C20 7 29 12 30 22C31 15 32 2 32 2Z' fill='%23C82323'/%3E%3Ccircle cx='31' cy='54' r='18' fill='%23F25C19'/%3E%3Ccircle cx='31' cy='54' r='3' fill='%23C82323'/%3E%3Ccircle cx='31' cy='43' r='3' fill='%23C82323'/%3E%3Ccircle cx='31' cy='65' r='3' fill='%23C82323'/%3E%3Ccircle cx='20' cy='54' r='3' fill='%23C82323'/%3E%3Ccircle cx='42' cy='54' r='3' fill='%23C82323'/%3E%3Ccircle cx='23' cy='46' r='2.7' fill='%23C82323'/%3E%3Ccircle cx='39' cy='62' r='2.7' fill='%23C82323'/%3E%3Ccircle cx='39' cy='46' r='2.7' fill='%23C82323'/%3E%3Ccircle cx='23' cy='62' r='2.7' fill='%23C82323'/%3E%3C/svg%3E">
+  <style>
+    .course-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .course-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px 22px;
+      min-width: 150px;
+    }
+    .course-stat strong {
+      display: block;
+      font-size: 26px;
+      color: #f25c19;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .course-stat span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b5b5b5;
+    }
+    .season-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 32px;
+      transition: border-color 0.25s ease;
+    }
+    .season-card:hover {
+      border-color: rgba(242, 92, 25, 0.45);
+    }
+    .season-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .season-title-wrap h3 {
+      margin: 4px 0 0;
+      font-size: 24px;
+      color: #fff;
+    }
+    .season-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f25c19;
+    }
+    .season-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .season-badge--free {
+      background: rgba(45, 106, 79, 0.25);
+      color: #74c69d;
+      border: 1px solid rgba(116, 198, 157, 0.35);
+    }
+    .season-badge--mixed {
+      background: rgba(242, 92, 25, 0.16);
+      color: #ff9f6e;
+      border: 1px solid rgba(242, 92, 25, 0.4);
+    }
+    .episode-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .episode-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #e2e2e2;
+    }
+    .episode-num {
+      color: #f25c19;
+      font-weight: 700;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .ep-tag {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+    .ep-tag--free {
+      background: rgba(45, 106, 79, 0.3);
+      color: #74c69d;
+    }
+    .ep-tag--patreon {
+      background: rgba(242, 92, 25, 0.22);
+      color: #ff9f6e;
+    }
+    .course-cta-box {
+      background: linear-gradient(135deg, rgba(242, 92, 25, 0.14), rgba(20, 20, 22, 0.95));
+      border: 1px solid rgba(242, 92, 25, 0.35);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container promo-grid">
+      <div>
+        <div class="accent-line"></div>
+        <span class="hero-kicker">FOUNDATION TO STUDIO PIPELINE • 4 SEASONS • 40 EPISODES</span>
+        <h1 class="hero-title" style="font-size:52px;">NUKE PIPELINE UNLOCKED</h1>
+        <p class="section-text" style="max-width:620px;">
+          Master <strong>init.py</strong>, <strong>menu.py</strong>, and Foundry Nuke automation from scratch. Learn how to install gizmos cleanly, build custom menus and hotkeys, automate render folders, translate cross-platform paths, and ship a studio-ready <code>.nuke</code> setup.
+        </p>
+        <div class="promo-actions">
+          <a href="#curriculum" class="btn-primary">EXPLORE LESSON PLAN</a>
+          <a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="btn-outline">GET .NUKE STARTER PACK</a>
+        </div>
+        <div class="course-stats">
+          <div class="course-stat">
+            <strong>4 Seasons</strong>
+            <span>Structured Path</span>
+          </div>
+          <div class="course-stat">
+            <strong>40 Episodes</strong>
+            <span>Hands-On Lessons</span>
+          </div>
+          <div class="course-stat">
+            <strong>26 Free</strong>
+            <span>On YouTube</span>
+          </div>
+          <div class="course-stat">
+            <strong>14 Patreon</strong>
+            <span>Pro Pipeline Packs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-media">
+        <a href="#curriculum" class="promo-poster-link" aria-label="Nuke Pipeline Unlocked Series Preview">
+          <img
+            src="images/nuke-pipeline-cover.jpg"
+            alt="Nuke Pipeline Unlocked: init.py, menu.py and Automation"
+          >
+          <span class="play-badge" aria-hidden="true">▶</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum" class="section-pad">
+    <div class="container">
+      <div class="accent-line"></div>
+      <span class="hero-kicker">FULL CURRICULUM</span>
+      <h2 class="section-heading">4 SEASONS &bull; 40 EPISODES</h2>
+      <p class="section-text" style="max-width:680px; margin-bottom:40px;">
+        Seasons 1 and 2 are completely free on YouTube so every Nuke artist can build a clean, error-free workspace. Seasons 3 and 4 dive into hidden callbacks, performance hacks, and complete production automation packs available on Patreon.
+      </p>
+
+      <!-- SEASON 1 -->
+      <div class="season-card">
+        <div class="season-header">
+          <div class="season-title-wrap">
+            <span class="season-kicker">Season 01 &bull; Episodes 01–10</span>
+            <h3>First Steps: Folders, Gizmos &amp; The .nuke Ecosystem</h3>
+          </div>
+          <span class="season-badge season-badge--free">All 10 Free on YouTube</span>
+        </div>
+        <ul class="episode-list">
+          <li class="episode-item"><span><span class="episode-num">01.</span>Where Does .nuke Live? (Windows, macOS, Linux)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">02.</span>init.py vs menu.py — The Golden Rule</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">03.</span>Installing Your First Gizmo in 60 Seconds</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">04.</span>Why Nuke Can't See Your Gizmo (And How to Fix It)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">05.</span>Creating Your Own Top Menu &amp; Toolbar Icons</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">06.</span>Custom Icons Without Stretching or Blurry Edges</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">07.</span>Adding Custom Keyboard Shortcuts (Ctrl, Shift, Alt)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">08.</span>Changing Default Node Values (knobDefault)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">09.</span>Organizing a Clean Folder Structure</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">10.</span>Mini-Project: Your First Personal Nuke Starter Pack</span><span class="ep-tag ep-tag--free">Free</span></li>
+        </ul>
+      </div>
+
+      <!-- SEASON 2 -->
+      <div class="season-card">
+        <div class="season-header">
+          <div class="season-title-wrap">
+            <span class="season-kicker">Season 02 &bull; Episodes 11–20</span>
+            <h3>Customizing the Workspace, Knobs &amp; Menus</h3>
+          </div>
+          <span class="season-badge season-badge--free">All 10 Free on YouTube</span>
+        </div>
+        <ul class="episode-list">
+          <li class="episode-item"><span><span class="episode-num">01.</span>Overriding &amp; Reorganizing Existing Nuke Menus</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">02.</span>Custom Project Formats (addFormat)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">03.</span>Customizing Node Colors &amp; Labels Automatically</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">04.</span>Adding Favorite Directories to the File Browser</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">05.</span>Installing ToolSets (.nk Snippets) &amp; Sharing Them</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">06.</span>Setting Up Custom OCIO / ACES Configs Safely</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">07.</span>Adding Custom Fonts &amp; Fixing Missing Font Errors</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">08.</span>Creating Dynamic Submenus from Folders (Auto-Loader)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">09.</span>Handling NUKE_PATH Across Multiple Versions</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">10.</span>Mini-Project: Studio-Style Auto-Loading Toolbar</span><span class="ep-tag ep-tag--free">Free</span></li>
+        </ul>
+      </div>
+
+      <!-- SEASON 3 -->
+      <div class="season-card">
+        <div class="season-header">
+          <div class="season-title-wrap">
+            <span class="season-kicker">Season 03 &bull; Episodes 21–30</span>
+            <h3>Automation &amp; Hidden Hooks</h3>
+          </div>
+          <span class="season-badge season-badge--mixed">3 Free / 7 Patreon</span>
+        </div>
+        <ul class="episode-list">
+          <li class="episode-item"><span><span class="episode-num">01.</span>Understanding Nuke Callbacks (The Complete Map)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">02.</span>Auto-Creating Missing Render Folders (beforeRender)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">03.</span>Cross-Platform Path Translation (filenameFilter)</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">04.</span>Smart onUserCreate vs onCreate Traps</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">05.</span>Auto-Backup &amp; Safe Script Versioning (onScriptSave)</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">06.</span>Protecting Yourself From Overwriting Approved Renders</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">07.</span>Auto-Linking Read Frame Ranges &amp; Colorspace Rules</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">08.</span>Notification Popups &amp; Sounds (afterRender)</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">09.</span>Dynamic label &amp; TCL Presets via knobDefault</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">10.</span>Mini-Project: Bulletproof Write Node Pipeline</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+        </ul>
+      </div>
+
+      <!-- SEASON 4 -->
+      <div class="season-card">
+        <div class="season-header">
+          <div class="season-title-wrap">
+            <span class="season-kicker">Season 04 &bull; Episodes 31–40</span>
+            <h3>Pro Secrets, Performance &amp; Pipeline Hacks</h3>
+          </div>
+          <span class="season-badge season-badge--mixed">3 Free / 7 Patreon</span>
+        </div>
+        <ul class="episode-list">
+          <li class="episode-item"><span><span class="episode-num">01.</span>Silent Crashes &amp; Debugging Startup Errors</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">02.</span>Speeding Up Slow Nuke Startup (Lazy Loading)</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">03.</span>Keeping init.py Clean with Modular Python Files</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">04.</span>Custom Right-Click Context Menus (Properties &amp; Viewer)</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">05.</span>Embedding Custom Tools Inside Properties Panel</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">06.</span>Batch-Converting Gizmos to Groups Safely</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">07.</span>Building a Smart Node-Graph Linter</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">08.</span>Environment Variables &amp; Secret Studio Flags</span><span class="ep-tag ep-tag--free">Free</span></li>
+          <li class="episode-item"><span><span class="episode-num">09.</span>Syncing Your .nuke Setup via Git or Google Drive</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+          <li class="episode-item"><span><span class="episode-num">10.</span>Mini-Project: Complete Studio-Ready Pipeline Pack</span><span class="ep-tag ep-tag--patreon">Patreon</span></li>
+        </ul>
+      </div>
+
+      <div class="course-cta-box">
+        <span class="hero-kicker">READY TO UPGRADE YOUR WORKFLOW?</span>
+        <h2 class="section-heading" style="margin-top:8px;">GET THE COMPLETE .NUKE STARTER PACK</h2>
+        <p class="section-text" style="max-width:600px; margin:0 auto 24px;">
+          Unlock all 14 Patreon episodes, modular Python callback scripts, dynamic gizmo auto-loaders, and ready-to-drop <code>init.py</code> / <code>menu.py</code> configs.
+        </p>
+        <div class="promo-actions" style="justify-content:center;">
+          <a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="btn-primary">JOIN ON PATREON</a>
+          <a href="https://www.youtube.com/@sapphirevfx" target="_blank" rel="noopener" class="btn-outline">WATCH FREE ON YOUTUBE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
