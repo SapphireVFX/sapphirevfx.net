@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VEX Unlocked: From Code to VOPs — SapphireVFX</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
   <style>
     .vex-stats-bar {
       display: flex;
@@ -74,6 +74,7 @@
       font-size: clamp(26px, 3vw, 34px);
       font-weight: 800;
       line-height: 1.05;
+      color: #ffffff;
     }
     .season-desc {
       color: var(--text-secondary);
@@ -83,13 +84,15 @@
     .episode-list {
       display: flex;
       flex-direction: column;
+      background: var(--bg-card);
     }
     .episode-row {
       display: grid;
-      grid-template-columns: 56px 1fr auto auto;
+      grid-template-columns: 72px 1fr auto auto;
       gap: 16px;
       align-items: center;
       padding: 15px 24px;
+      background: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
       transition: background 0.2s ease;
     }
@@ -157,7 +160,7 @@
         grid-template-columns: 1fr;
       }
       .episode-row {
-        grid-template-columns: 42px 1fr;
+        grid-template-columns: 56px 1fr;
         gap: 8px 12px;
       }
       .ep-badge, .ep-status {
@@ -171,7 +174,6 @@
 
   <div id="site-header"></div>
 
-  <!-- Page Hero -->
   <section class="page-hero">
     <div class="container">
       <div class="accent-line"></div>
@@ -193,7 +195,6 @@
     </div>
   </section>
 
-  <!-- Seasons & Episodes -->
   <section class="section-pad" id="seasons">
     <div class="container">
 
@@ -201,7 +202,7 @@
       <div class="season-block">
         <div class="season-header">
           <div class="season-cover">
-            <img src="images/vex/Season_01.webp" alt="Season 1: VEX Foundations">
+            <img src="images/vex-season1.jpg" alt="Season 1: VEX Foundations">
           </div>
           <div class="season-meta">
             <span class="season-tag">SEASON 01 • 10 EPISODES • ALL FREE</span>
@@ -227,7 +228,7 @@
       <div class="season-block">
         <div class="season-header">
           <div class="season-cover">
-            <img src="images/vex/Season_02.webp" alt="Season 2: Intermediate VEX">
+            <img src="images/vex-season2.jpg" alt="Season 2: Intermediate VEX">
           </div>
           <div class="season-meta">
             <span class="season-tag">SEASON 02 • 10 EPISODES • ALL FREE</span>
@@ -253,7 +254,7 @@
       <div class="season-block">
         <div class="season-header">
           <div class="season-cover">
-            <img src="images/vex/Season_03.webp" alt="Season 3: Procedural FX & Motion Design">
+            <img src="images/vex-season3.jpg" alt="Season 3: Procedural FX & Motion Design">
           </div>
           <div class="season-meta">
             <span class="season-tag">SEASON 03 • 10 EPISODES • 3 FREE / 7 PATREON</span>
@@ -279,7 +280,7 @@
       <div class="season-block">
         <div class="season-header">
           <div class="season-cover">
-            <img src="images/vex/Season_04.webp" alt="Season 4: VEX for Volumes & Pyro">
+            <img src="images/vex-season4.jpg" alt="Season 4: VEX for Volumes & Pyro">
           </div>
           <div class="season-meta">
             <span class="season-tag">SEASON 04 • 10 EPISODES • 3 FREE / 7 PATREON</span>
@@ -305,7 +306,7 @@
       <div class="season-block">
         <div class="season-header">
           <div class="season-cover">
-            <img src="images/vex/Season_05.webp" alt="Season 5: VEX for FLIP & Fluid FX">
+            <img src="images/vex-season5.jpg" alt="Season 5: VEX for FLIP & Fluid FX">
           </div>
           <div class="season-meta">
             <span class="season-tag">SEASON 05 • 10 EPISODES • 3 FREE / 7 PATREON</span>
@@ -331,7 +332,7 @@
       <div class="season-block">
         <div class="season-header">
           <div class="season-cover">
-            <img src="images/vex/Season_06.webp" alt="Season 6: VEX for RBD, Matrices & Studio Tricks">
+            <img src="images/vex-season6.jpg" alt="Season 6: VEX for RBD, Matrices & Studio Tricks">
           </div>
           <div class="season-meta">
             <span class="season-tag">SEASON 06 • 10 EPISODES • 3 FREE / 7 PATREON</span>
