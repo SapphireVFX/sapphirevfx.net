@@ -972,12 +972,13 @@ a {
   border-top: 1px solid var(--border-color);
 }
 
-/* Шахматний порядок для десктопу: текст зліва, картинка справа */
+/* Шахматний порядок для десктопу: текст зліва, постер справа */
 @media (min-width: 861px) {
-  .series-showcase--reverse > :first-child {
+  .series-showcase--reverse .promo-grid > .promo-media {
     order: 2;
   }
-  .series-showcase--reverse > :last-child {
+
+  .series-showcase--reverse .promo-grid > :not(.promo-media) {
     order: 1;
   }
 }
