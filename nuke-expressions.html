@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuke Expressions Unlocked: Math, TCL &amp; Python — SapphireVFX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .vex-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .vex-stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e4e4e7;
+    }
+    .vex-stat-pill span {
+      color: var(--accent-orange);
+    }
+    .season-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .season-header {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      padding: 24px;
+      background: #141417;
+      border-bottom: 1px solid var(--border-color);
+      align-items: center;
+    }
+    .season-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #0b0b0c;
+    }
+    .season-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .season-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .season-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+    }
+    .season-title {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .season-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+    }
+    .episode-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto auto;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 24px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.2s ease;
+    }
+    .episode-row:last-child {
+      border-bottom: none;
+    }
+    .episode-row:hover {
+      background: var(--bg-card-hover);
+    }
+    .ep-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .ep-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #f4f4f5;
+    }
+    .ep-badge {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ep-badge.free {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+    .ep-badge.patreon {
+      background: rgba(242, 92, 25, 0.14);
+      color: var(--accent-orange);
+      border: 1px solid rgba(242, 92, 25, 0.45);
+    }
+    .ep-status {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .ep-status.patreon-link {
+      color: #ffffff;
+      border-color: rgba(242, 92, 25, 0.55);
+      transition: background 0.2s ease;
+    }
+    .ep-status.patreon-link:hover {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+    @media (max-width: 860px) {
+      .season-header {
+        grid-template-columns: 1fr;
+      }
+      .episode-row {
+        grid-template-columns: 56px 1fr;
+        gap: 8px 12px;
+      }
+      .ep-badge, .ep-status {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="accent-line"></div>
+      <span class="hero-kicker">NUKE SERIES • EXPRS → NODES / PYTHON</span>
+      <h1 class="hero-title">NUKE EXPRESSIONS UNLOCKED: MATH, TCL &amp; PYTHON</h1>
+      <p class="hero-desc">
+        A structured 60-episode Foundry Nuke guide taking you from knob expressions, retiming, and 2D tracking math to pixel-level Expression nodes, 3D cameras, shot automation, and custom Gizmos. Video lessons are coming soon!
+      </p>
+      <div class="hero-actions">
+        <a href="#seasons" class="btn-primary">BROWSE 60 EPISODES</a>
+        <a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="btn-outline">GET .NK SCRIPTS ON PATREON</a>
+      </div>
+      <div class="vex-stats-bar">
+        <div class="vex-stat-pill"><span>6</span> SEASONS</div>
+        <div class="vex-stat-pill"><span>60</span> EPISODES</div>
+        <div class="vex-stat-pill"><span>32</span> FREE ON YOUTUBE</div>
+        <div class="vex-stat-pill"><span>28</span> PATREON EXCLUSIVES + ALL .NK FILES</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="seasons">
+    <div class="container">
+
+      <!-- Season 1 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="images/nuke-season1.jpg" alt="Season 1: Expression Foundations & Timing">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 01 • 10 EPISODES • ALL FREE</span>
+            <h2 class="season-title">EXPRESSION FOUNDATIONS &amp; TIMING</h2>
+            <p class="season-desc">Remove the fear of formulas in Nuke. Master TCL vs Python, parent syntax, retiming formulas, ternary logic, waves, and reusable NoOp controllers.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">What Are Expressions in Nuke (TCL vs Python vs Math)</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Linking Parameters &amp; Parent Syntax</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Frame, Retiming &amp; Hold Formulas</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Conditions &amp; Logic</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Random, Noise &amp; Flicker Control</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Waves: Sin, Cos &amp; Smooth Pulse</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Clamping, Remapping &amp; Curves</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Creating Custom UI Knobs (NoOp Controllers)</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Time Offset &amp; Smart Echo Loops</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Procedural Flickering Neon / Emergency Light</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+        </div>
+      </div>
+
+      <!-- Season 2 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="images/nuke-season2.jpg" alt="Season 2: 2D Math, Transforms & Tracking">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 02 • 10 EPISODES • ALL FREE</span>
+            <h2 class="season-title">2D MATH, TRANSFORMS &amp; TRACKING</h2>
+            <p class="season-desc">Dynamic center math, distance-driven FX, velocity-based motion blur, procedural camera shake, partial tracking links, CornerPin expressions, and parallax.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Coordinates, Format &amp; Center Math</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Vector Length &amp; Distance Between Points</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Motion Blur &amp; Velocity-Driven Effects</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Camera Shake Without Keyframes</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Auto-Fit &amp; Crop-Aware Scaling</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Linking Tracker to Transform &amp; Roto</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">CornerPin Expressions &amp; Stabilization</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">2D Parallax &amp; Multi-Plane Depth Math</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Aspect Ratio &amp; Pixel-Safe Masks</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Smart Handheld Camera Rig</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+        </div>
+      </div>
+
+      <!-- Season 3 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="images/nuke-season3.jpg" alt="Season 3: Pixel Math — Expression & ColorExpression">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 03 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">PIXEL MATH: EXPRESSION &amp; COLOREXPRESSION</h2>
+            <p class="season-desc">Operate directly on pixels, channels, and AOV passes: fix NaN/Inf artifacts, build luminance masks, Pworld spheres, Normal relighting, and optical vignettes.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Pixel Expression Node Basics</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Safe Division, Clamping &amp; Fixing NaN/Inf</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Custom Luminance &amp; Contrast Masks</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Channel Math &amp; Vector Normalization</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Procedural Z-Depth Fog &amp; Falloff</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Position Pass (Pworld) Masking in 2D</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Normal Pass Relighting Math</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Interactive Vignette &amp; Optical Falloff</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Procedural Noise &amp; Film Grain Math</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Smart AOV Relight &amp; Masking Tool</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+      <!-- Season 4 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="images/nuke-season4.jpg" alt="Season 4: 3D Space, Cameras & Projections">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 04 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">3D SPACE, CAMERAS &amp; PROJECTIONS</h2>
+            <p class="season-desc">Connect 2D compositing with Nuke’s 3D space: FOV calculations, auto-focus ZDefocus rigs, Look-At constraints, screen-space links, and atmosphere cards.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Reading Camera Data with Expressions</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Distance from Camera to 3D Object</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Auto-Focus ZDefocus Rig</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Look-At Constraints in Nuke</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">3D-to-2D Screen Space Math</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Projection Camera Matching &amp; Hold</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Dynamic Lens Distortion Links</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Scale-Invariant Card Sizing</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Sun Direction &amp; Sky Dome Rotation Sync</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Dynamic Camera-Aware Atmosphere Card</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+      <!-- Season 5 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="images/nuke-season5.jpg" alt="Season 5: Deep, FX & Shot Automation">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 05 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">DEEP, FX &amp; SHOT AUTOMATION</h2>
+            <p class="season-desc">Production workflow speed-ups: dynamic Read/Write paths, auto-slating Text2 overlays, $gui heavy-node bypass, dynamic BBox trimming, and BlinkScript intro.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">Dynamic Read/Write Paths with TCL</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Auto-Version &amp; Render Output Protection</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Smart Contact Sheet &amp; Slate Generator</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Proxy &amp; Heavy Node Bypass Expressions</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">FX-Driven Heat Haze &amp; Shockwave Rig</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Automated Edge Extend &amp; Light Wrap Controls</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Multi-Shot Switch &amp; Sequence Assembly</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Dynamic BBox Optimization</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Procedural BlinkScript Intro (When Expressions Aren't Enough)</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Studio Shot Template with $gui Controls</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+      <!-- Season 6 -->
+      <div class="season-block">
+        <div class="season-header">
+          <div class="season-cover">
+            <img src="images/nuke-season6.jpg" alt="Season 6: TCL, Python Bridges & Custom Gizmos">
+          </div>
+          <div class="season-meta">
+            <span class="season-tag">SEASON 06 • 10 EPISODES • 3 FREE / 7 PATREON</span>
+            <h2 class="season-title">TCL, PYTHON BRIDGES &amp; CUSTOM GIZMOS</h2>
+            <p class="season-desc">Lead-level toolmaking: TCL vs Python benchmarks, knobChanged callbacks, safe error-free links, batch linking, performance debugging, and reusable Gizmos.</p>
+          </div>
+        </div>
+        <div class="episode-list">
+          <div class="episode-row"><span class="ep-num">EP 01</span><span class="ep-title">TCL vs Python in Knobs: Performance &amp; Syntax</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 02</span><span class="ep-title">Dynamic Dropdowns &amp; Switch Labels</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 03</span><span class="ep-title">Knob Changed Callbacks (Basics)</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 04</span><span class="ep-title">Safe Expressions Without Breaking Links</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 05</span><span class="ep-title">Batch Linking &amp; Cloning Alternatives</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 06</span><span class="ep-title">Auto-Naming &amp; Color-Coding Nodes by Context</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 07</span><span class="ep-title">Building a Clean Gizmo from Expressions</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 08</span><span class="ep-title">Debugging Slow Expressions in Production</span><span class="ep-badge free">FREE</span><span class="ep-status">COMING SOON</span></div>
+          <div class="episode-row"><span class="ep-num">EP 09</span><span class="ep-title">Saving &amp; Reusing Expression Presets</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+          <div class="episode-row"><span class="ep-num">EP 10</span><span class="ep-title">Mini-Project: Complete Procedural Lens &amp; Atmosphere Gizmo</span><span class="ep-badge patreon">PATREON</span><a href="https://www.patreon.com/SapphireVFX" target="_blank" rel="noopener" class="ep-status patreon-link">PATREON</a></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
